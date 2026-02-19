@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German A1 — 28 Din Mein Clear Karo! 🇩🇪</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --cream: #fdf6e3;
+  --yellow: #f5c518;
+  --orange: #e8622a;
+  --red: #c0392b;
+  --green: #27ae60;
+  --blue: #2980b9;
+  --purple: #8e44ad;
+  --light-bg: #fdf6e3;
+  --card-bg: #fff9ec;
+  --border: #e8d5a3;
+  --text: #1a1a1a;
+  --muted: #6b5a3e;
+  --phase1: #e8622a;
+  --phase2: #2980b9;
+  --phase3: #27ae60;
+  --phase4: #8e44ad;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Baloo 2', cursive;
+  background: var(--black);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(245,197,24,0.15) 0%, transparent 70%);
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.flag-emoji {
+  font-size: 80px;
+  animation: pulse 2s ease-in-out infinite;
+  display: block;
+  margin-bottom: 20px;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--yellow);
+  text-shadow: 4px 4px 0 rgba(232,98,42,0.4);
+  margin-bottom: 16px;
+}
+
+.hero h1 span { color: var(--cream); }
+
+.hero p.tagline {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: #ccc;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.exam-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.exam-card {
+  background: rgba(245,197,24,0.1);
+  border: 2px solid var(--yellow);
+  border-radius: 12px;
+  padding: 16px 24px;
+  text-align: center;
+  min-width: 130px;
+}
+
+.exam-card .points { font-size: 2rem; font-weight: 800; color: var(--yellow); }
+.exam-card .label { font-size: 0.85rem; color: #aaa; }
+.exam-card .name { font-size: 1rem; font-weight: 700; color: var(--cream); }
+
+.cta-btn {
+  background: var(--yellow);
+  color: var(--black);
+  border: none;
+  padding: 16px 48px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.2rem;
+  font-weight: 800;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(245,197,24,0.5); }
+
+/* ===== NAV ===== */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(245,197,24,0.3);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sticky-nav::-webkit-scrollbar { display: none; }
+
+.nav-logo { font-weight: 800; color: var(--yellow); font-size: 1.1rem; white-space: nowrap; margin-right: 8px; }
+
+.phase-btn {
+  border: 2px solid;
+  background: transparent;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.phase-btn[data-phase="1"] { border-color: var(--phase1); color: var(--phase1); }
+.phase-btn[data-phase="2"] { border-color: var(--phase2); color: var(--phase2); }
+.phase-btn[data-phase="3"] { border-color: var(--phase3); color: var(--phase3); }
+.phase-btn[data-phase="4"] { border-color: var(--phase4); color: var(--phase4); }
+.phase-btn.active, .phase-btn:hover { color: var(--black); }
+.phase-btn[data-phase="1"].active, .phase-btn[data-phase="1"]:hover { background: var(--phase1); }
+.phase-btn[data-phase="2"].active, .phase-btn[data-phase="2"]:hover { background: var(--phase2); }
+.phase-btn[data-phase="3"].active, .phase-btn[data-phase="3"]:hover { background: var(--phase3); }
+.phase-btn[data-phase="4"].active, .phase-btn[data-phase="4"]:hover { background: var(--phase4); }
+
+.tips-btn {
+  border: 2px solid var(--yellow);
+  color: var(--yellow);
+  background: transparent;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  margin-left: auto;
+}
+
+.tips-btn:hover { background: var(--yellow); color: var(--black); }
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== PHASE HEADER ===== */
+.phase-header {
+  padding: 40px 20px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.phase-banner {
+  border-radius: 20px;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.phase-banner[data-phase="1"] { background: linear-gradient(135deg, #e8622a, #f39c12); }
+.phase-banner[data-phase="2"] { background: linear-gradient(135deg, #2980b9, #1abc9c); }
+.phase-banner[data-phase="3"] { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+.phase-banner[data-phase="4"] { background: linear-gradient(135deg, #8e44ad, #c0392b); }
+
+.phase-banner .phase-num {
+  font-size: 4rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.25);
+  line-height: 1;
+}
+
+.phase-banner .phase-info h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.phase-banner .phase-info p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+/* ===== DAY CARDS ===== */
+.days-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.day-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+
+.day-header {
+  padding: 20px 28px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+.day-number {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.day-card[data-phase="1"] .day-number { background: var(--phase1); }
+.day-card[data-phase="2"] .day-number { background: var(--phase2); }
+.day-card[data-phase="3"] .day-number { background: var(--phase3); }
+.day-card[data-phase="4"] .day-number { background: var(--phase4); }
+
+.day-title-area h3 { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+.day-title-area .day-subtitle { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+.expand-btn {
+  margin-left: auto;
+  width: 32px; height: 32px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.day-card.open .expand-btn { transform: rotate(180deg); }
+
+.day-body { display: none; padding: 0 28px 28px; }
+.day-card.open .day-body { display: block; }
+
+/* ===== RECAP BOX ===== */
+.recap-box {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  border: 2px solid #f39c12;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.recap-icon { font-size: 1.5rem; flex-shrink: 0; }
+.recap-content h4 { font-size: 0.95rem; font-weight: 800; color: #7d4a00; margin-bottom: 4px; }
+.recap-content p { font-size: 0.9rem; color: #5d3700; line-height: 1.5; }
+
+/* ===== SECTIONS ===== */
+.section-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== VOCAB TABLE ===== */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.vocab-item {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  position: relative;
+}
+
+.vocab-item .german {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.vocab-item .phonics {
+  font-size: 0.78rem;
+  color: var(--blue);
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(41,128,185,0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 4px 0;
+}
+
+.vocab-item .hindi { font-size: 0.9rem; color: var(--muted); }
+.vocab-item .gender-tag {
+  position: absolute;
+  top: 8px; right: 8px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.gender-tag.der { background: #d6eaf8; color: #1a5276; }
+.gender-tag.die { background: #fde8e8; color: #7b241c; }
+.gender-tag.das { background: #d5f5e3; color: #1e8449; }
+
+/* ===== GRAMMAR BOX ===== */
+.grammar-box {
+  background: #f0f3ff;
+  border: 2px solid #a9c4fa;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.grammar-box h4 { font-weight: 800; color: #1a3a7a; margin-bottom: 10px; font-size: 1rem; }
+
+.conj-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.conj-table th {
+  background: #1a3a7a;
+  color: #fff;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.conj-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #dce5f5;
+}
+
+.conj-table tr:nth-child(even) td { background: rgba(169,196,250,0.2); }
+
+.conj-table td:first-child { font-weight: 700; color: #1a3a7a; }
+
+.example-sentence {
+  background: #fff;
+  border-left: 4px solid var(--blue);
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+}
+
+.example-sentence .de { font-weight: 700; color: var(--text); }
+.example-sentence .phonics { color: var(--blue); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+.example-sentence .hi { color: var(--muted); font-size: 0.85rem; }
+
+/* ===== TIP BOX ===== */
+.tip-box {
+  background: linear-gradient(135deg, #d5f5e3, #a9dfbf);
+  border: 2px solid #27ae60;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 0.9rem;
+  color: #145a32;
+  display: flex;
+  gap: 10px;
+}
+
+.tip-box .tip-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+/* ===== FLASHCARDS SECTION ===== */
+.flashcards-section {
+  margin-top: 24px;
+}
+
+.flashcard-deck {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.flashcard {
+  width: 160px;
+  height: 100px;
+  perspective: 600px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  font-family: 'Baloo 2', cursive;
+}
+
+.flashcard-front {
+  background: var(--black);
+  border: 2px solid var(--yellow);
+  color: var(--yellow);
+}
+
+.flashcard-front .fc-german { font-size: 1.1rem; font-weight: 800; }
+.flashcard-front .fc-phonics { font-size: 0.65rem; color: rgba(245,197,24,0.7); font-family: 'JetBrains Mono', monospace; }
+
+.flashcard-back {
+  background: var(--yellow);
+  color: var(--black);
+  transform: rotateY(180deg);
+}
+
+.flashcard-back .fc-hindi { font-size: 1rem; font-weight: 700; }
+.flashcard-back .fc-example { font-size: 0.7rem; color: #333; margin-top: 4px; }
+
+.fc-hint { text-align: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+
+/* ===== PRACTICE SECTION ===== */
+.practice-section {
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+  color: var(--cream);
+}
+
+.practice-section h4 { color: var(--yellow); font-size: 1rem; font-weight: 800; margin-bottom: 14px; }
+
+.quiz-question {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.quiz-q { font-size: 0.95rem; margin-bottom: 10px; color: #e0e0e0; }
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-option {
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.9rem;
+  color: var(--cream);
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.quiz-option:hover { background: rgba(245,197,24,0.15); border-color: var(--yellow); }
+.quiz-option.correct { background: rgba(39,174,96,0.3); border-color: var(--green); color: #a9dfbf; }
+.quiz-option.wrong { background: rgba(192,57,43,0.3); border-color: var(--red); color: #f1948a; }
+
+.fill-blank {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.fill-q { font-size: 0.95rem; color: #e0e0e0; margin-bottom: 8px; }
+
+.fill-input {
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.95rem;
+  color: var(--cream);
+  width: 200px;
+  outline: none;
+}
+
+.fill-input:focus { border-color: var(--yellow); }
+.check-btn {
+  background: var(--yellow);
+  color: var(--black);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 0.9rem;
+}
+
+.answer-reveal { font-size: 0.85rem; margin-top: 8px; color: #a9dfbf; display: none; }
+.answer-reveal.show { display: block; }
+
+/* ===== SPEAKING TEMPLATE ===== */
+.speaking-template {
+  background: linear-gradient(135deg, #1a0a2e, #2d1b69);
+  border: 2px solid #8e44ad;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.speaking-template h4 { color: #d7bde2; font-weight: 800; margin-bottom: 12px; }
+
+.speech-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+}
+
+.speech-num {
+  width: 24px; height: 24px;
+  background: #8e44ad;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.speech-content .de { font-size: 0.95rem; font-weight: 700; color: #e8daef; }
+.speech-content .phonics { font-size: 0.72rem; color: #bb8fce; font-family: 'JetBrains Mono', monospace; }
+.speech-content .hi { font-size: 0.82rem; color: #9b59b6; margin-top: 2px; }
+
+/* ===== TIPS MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 40px 20px;
+}
+
+.modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+
+.modal {
+  background: #fff;
+  border-radius: 24px;
+  max-width: 700px;
+  width: 100%;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  background: var(--black);
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 { color: var(--yellow); font-size: 1.4rem; font-weight: 800; }
+
+.modal-close {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body { padding: 28px; color: var(--text); }
+
+.tip-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1.5px solid var(--border);
+}
+
+.tip-item .tip-num {
+  width: 32px; height: 32px;
+  background: var(--black);
+  color: var(--yellow);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.tip-item .tip-text h4 { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
+.tip-item .tip-text p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+/* ===== PROGRESS ===== */
+.progress-bar-wrap {
+  background: rgba(0,0,0,0.1);
+  height: 6px;
+  border-radius: 3px;
+  margin-top: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--yellow);
+  transition: width 0.5s;
+}
+
+/* ===== SCORE CARD ===== */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.score-table th {
+  background: var(--black);
+  color: var(--yellow);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.score-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.score-table tr:nth-child(even) td { background: var(--card-bg); }
+
+/* ===== PHASE HIDDEN ===== */
+.phase-section { display: none; }
+.phase-section.active { display: block; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px) {
+  .vocab-grid { grid-template-columns: 1fr 1fr; }
+  .flashcard { width: 140px; height: 90px; }
+  .day-header { padding: 16px 18px 12px; }
+  .day-body { padding: 0 18px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <span class="flag-emoji">🇩🇪</span>
+  <h1>German A1 <span>28 Din Mein</span><br>Clear Karo!</h1>
+  <p class="tagline">Goethe-Zertifikat A1 ki taiyari karo ek smart plan ke saath — har din step-by-step, phonics ke saath, practice ke saath. Procrastination bandh, padhai shuru! 💪</p>
+
+  <div class="exam-cards">
+    <div class="exam-card">
+      <div class="points">25</div>
+      <div class="name">Hören</div>
+      <div class="label">Listening (Sunna)</div>
+    </div>
+    <div class="exam-card">
+      <div class="points">25</div>
+      <div class="name">Lesen</div>
+      <div class="label">Reading (Padhna)</div>
+    </div>
+    <div class="exam-card">
+      <div class="points">25</div>
+      <div class="name">Schreiben</div>
+      <div class="label">Writing (Likhna)</div>
+    </div>
+    <div class="exam-card">
+      <div class="points">25</div>
+      <div class="name">Sprechen</div>
+      <div class="label">Speaking (Bolna)</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-bottom:16px;">
+    <span style="color:#aaa; font-size:0.9rem;">Total: 100 points | Pass: 60 points (60%) — Tu kar sakta hai! ✅</span>
+  </div>
+
+  <a href="#study" class="cta-btn" onclick="showPhase(1)">Shuru Karo — Day 1 Se! 🚀</a>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav" id="study">
+  <span class="nav-logo">🇩🇪 A1 Plan</span>
+  <button class="phase-btn active" data-phase="1" onclick="showPhase(1)">📚 Phase 1 (Day 1–7)</button>
+  <button class="phase-btn" data-phase="2" onclick="showPhase(2)">🗣️ Phase 2 (Day 8–14)</button>
+  <button class="phase-btn" data-phase="3" onclick="showPhase(3)">✍️ Phase 3 (Day 15–21)</button>
+  <button class="phase-btn" data-phase="4" onclick="showPhase(4)">🎯 Phase 4 (Day 22–28)</button>
+  <button class="tips-btn" onclick="openModal()">💡 Exam Tips</button>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- ======================== PHASE 1 ======================== -->
+  <div class="phase-section active" id="phase-1">
+    <div class="phase-header">
+      <div class="phase-banner" data-phase="1">
+        <div class="phase-num">01</div>
+        <div class="phase-info">
+          <h2>📚 Phase 1: Foundations — "Skeleton" Banana</h2>
+          <p>Din 1 se 7 — sabse easy cheezein pehle seekho, momentum banao! Alphabets se start karke sentences tak pahuncho.</p>
+        </div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <!-- DAY 1 -->
+      <div class="day-card" data-phase="1">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">1</div>
+          <div class="day-title-area">
+            <h3>🔤 Das Alphabet — German Sounds Seekho</h3>
+            <div class="day-subtitle">Phonetic Foundation — Exam mein spelling karni padegi!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">✨</span>
+            <div class="recap-content">
+              <h4>Pehla Din hai! Koi recap nahi — fresh start karo!</h4>
+              <p>Aaj se teri 28-din ki journey shuru hoti hai. Goethe A1 mein speaking part mein apna naam spell karna padta hai — isliye alphabet teri pehli priority hai!</p>
+            </div>
+          </div>
+
+          <div class="section-title">🔤 German Alphabet + Phonics</div>
+          <div class="vocab-grid">
+            <div class="vocab-item">
+              <div class="german">A a</div>
+              <div class="phonics">/ah/</div>
+              <div class="hindi">jaise "aag" mein A</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">Ä ä</div>
+              <div class="phonics">/eh/</div>
+              <div class="hindi">jaise "end" mein E</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">B b</div>
+              <div class="phonics">/bay/</div>
+              <div class="hindi">jaise "ball"</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">C c</div>
+              <div class="phonics">/tsay/</div>
+              <div class="hindi">TS ki awaaz</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">Ch ch</div>
+              <div class="phonics">/kh/ ya /sh/</div>
+              <div class="hindi">"ich" mein /ikh/, "Buch" mein /bukh/</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">D d</div>
+              <div class="phonics">/day/</div>
+              <div class="hindi">jaise "door"</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">E e</div>
+              <div class="phonics">/ay/</div>
+              <div class="hindi">jaise "engine"</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">F f</div>
+              <div class="phonics">/ef/</div>
+              <div class="hindi">jaise "fan"</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">G g</div>
+              <div class="phonics">/gay/</div>
+              <div class="hindi">jaise "go"</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">H h</div>
+              <div class="phonics">/hah/</div>
+              <div class="hindi">jaise "hello" — clear H</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">I i</div>
+              <div class="phonics">/ee/</div>
+              <div class="hindi">jaise "India" mein I</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">J j</div>
+              <div class="phonics">/yot/</div>
+              <div class="hindi">jaise "yes" — Y ki awaaz!</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">K k</div>
+              <div class="phonics">/kah/</div>
+              <div class="hindi">jaise "kaafi"</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">Ö ö</div>
+              <div class="phonics">/oe/</div>
+              <div class="hindi">muh gol karke "E" bolo</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">Ü ü</div>
+              <div class="phonics">/ue/</div>
+              <div class="hindi">muh gol karke "I" bolo</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">ß (Eszett)</div>
+              <div class="phonics">/ss/</div>
+              <div class="hindi">double SS ki awaaz — Straße = Shtraase</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">Sch sch</div>
+              <div class="phonics">/sh/</div>
+              <div class="hindi">jaise "Schule" = Shoole</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">St / Sp</div>
+              <div class="phonics">/sht/ /shp/</div>
+              <div class="hindi">Sprechen = Shprekhen</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">W w</div>
+              <div class="phonics">/vay/</div>
+              <div class="hindi">W ka uccharan V hota hai! Wasser = Vassr</div>
+            </div>
+            <div class="vocab-item">
+              <div class="german">V v</div>
+              <div class="phonics">/fow/</div>
+              <div class="hindi">V ka uccharan F hota hai! vier = feer</div>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <div><strong>Exam Trick:</strong> Speaking Part 1 mein tumhe apna naam, sheher spell karna hoga. "Mein Name ist Rahul — R-A-H-U-L." Practice karo!</div>
+          </div>
+
+          <div class="speaking-template">
+            <h4>🎤 Naam Spelling Practice Template</h4>
+            <div class="speech-line">
+              <div class="speech-num">1</div>
+              <div class="speech-content">
+                <div class="de">Mein Name ist [Naam] — [har letter bol ke]</div>
+                <div class="phonics">/mayn nah-meh ist .../</div>
+                <div class="hi">Mera naam hai... [spelling karein]</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">2</div>
+              <div class="speech-content">
+                <div class="de">Ich buchstabiere: R — A — H — U — L</div>
+                <div class="phonics">/ikh buhk-shtah-bee-reh/</div>
+                <div class="hi">Main spell karta hoon...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title">🃏 Aaj Ke Flashcards (Click to Flip!)</div>
+          <p class="fc-hint">Flashcard click karo — German dikha, phir Hindi!</p>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Sch</div><div class="fc-phonics">/sh/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">SH ki awaaz</div><div class="fc-example">Schule = School</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">ß</div><div class="fc-phonics">/ss/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Double SS</div><div class="fc-example">Straße = Road</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">W</div><div class="fc-phonics">/v/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">W = V sound!</div><div class="fc-example">Wasser = Water</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">V</div><div class="fc-phonics">/f/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">V = F sound!</div><div class="fc-example">Vater = Father</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Quick Practice — Test Karo Apne Aap Ko!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q1: "Schule" ka sahi pronunciation kya hai?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) Skule</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) Shoole</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) Chule</button>
+              </div>
+            </div>
+            <div class="quiz-question">
+              <div class="quiz-q">Q2: German mein "W" ka uccharan kya hota hai?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) W (English wala)</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) V ki awaaz</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) U ki awaaz</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">Q3: "ß" ka matlab hai double ___</div>
+              <input class="fill-input" id="fb1" placeholder="Type karo..." />
+              <button class="check-btn" onclick="checkFill('fb1','ss','ar1')">Check ✓</button>
+              <div class="answer-reveal" id="ar1">✅ Sahi! ß = SS — "Straße" matlab road/street</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card" data-phase="1">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">2</div>
+          <div class="day-title-area">
+            <h3>🔢 Zahlen — Numbers 1 se 1000 tak</h3>
+            <div class="day-subtitle">Time, Price, Phone Number — sab mein numbers chahiye!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Day 1 Recap — Yaad karo!</h4>
+              <p>Kal tune seekha: German alphabet, special sounds (Sch=/sh/, W=/v/, V=/f/, ß=/ss/), aur apna naam spelling karna. Aaj bhi 5 min mein apna naam spell karo practice ke liye!</p>
+            </div>
+          </div>
+
+          <div class="section-title">🔢 Numbers — Zahlen</div>
+          <div class="vocab-grid">
+            <div class="vocab-item"><div class="german">0 — null</div><div class="phonics">/nul/</div><div class="hindi">zero</div></div>
+            <div class="vocab-item"><div class="german">1 — ein/s</div><div class="phonics">/ayn/</div><div class="hindi">ek</div></div>
+            <div class="vocab-item"><div class="german">2 — zwei</div><div class="phonics">/tsvay/</div><div class="hindi">do</div></div>
+            <div class="vocab-item"><div class="german">3 — drei</div><div class="phonics">/dry/</div><div class="hindi">teen</div></div>
+            <div class="vocab-item"><div class="german">4 — vier</div><div class="phonics">/feer/</div><div class="hindi">chaar</div></div>
+            <div class="vocab-item"><div class="german">5 — fünf</div><div class="phonics">/fuenf/</div><div class="hindi">paanch</div></div>
+            <div class="vocab-item"><div class="german">6 — sechs</div><div class="phonics">/zeks/</div><div class="hindi">chhe</div></div>
+            <div class="vocab-item"><div class="german">7 — sieben</div><div class="phonics">/zee-ben/</div><div class="hindi">saat</div></div>
+            <div class="vocab-item"><div class="german">8 — acht</div><div class="phonics">/akht/</div><div class="hindi">aath</div></div>
+            <div class="vocab-item"><div class="german">9 — neun</div><div class="phonics">/noyn/</div><div class="hindi">nau</div></div>
+            <div class="vocab-item"><div class="german">10 — zehn</div><div class="phonics">/tsayn/</div><div class="hindi">das</div></div>
+            <div class="vocab-item"><div class="german">11 — elf</div><div class="phonics">/elf/</div><div class="hindi">gyaarah</div></div>
+            <div class="vocab-item"><div class="german">12 — zwölf</div><div class="phonics">/tsvoelf/</div><div class="hindi">baarah</div></div>
+            <div class="vocab-item"><div class="german">20 — zwanzig</div><div class="phonics">/tsvan-tsikh/</div><div class="hindi">bees</div></div>
+            <div class="vocab-item"><div class="german">21 — einundzwanzig</div><div class="phonics">/ayn-unt-tsvan-tsikh/</div><div class="hindi">ik-kees</div></div>
+            <div class="vocab-item"><div class="german">30 — dreißig</div><div class="phonics">/dry-sikh/</div><div class="hindi">tees</div></div>
+            <div class="vocab-item"><div class="german">100 — hundert</div><div class="phonics">/hun-dert/</div><div class="hindi">sau</div></div>
+            <div class="vocab-item"><div class="german">1000 — tausend</div><div class="phonics">/tow-zent/</div><div class="hindi">hazaar</div></div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">🧠</span>
+            <div><strong>Pattern Yaad Karo:</strong> 21-99 mein pehle ones, phir tens — "einundzwanzig" matlab "ek-aur-bees" (21). Ulta hai English se!</div>
+          </div>
+
+          <div class="grammar-box">
+            <h4>📞 Phone Number Bolne Ka Tarika</h4>
+            <div class="example-sentence">
+              <div class="de">Meine Telefonnummer ist null-sieben-sechs-eins-drei-fünf.</div>
+              <div class="phonics">/mayneh telefon-numer ist nul-zee-ben-zeks-ayn-dry-fuenf/</div>
+              <div class="hi">Mera phone number hai 07613-5</div>
+            </div>
+            <div class="example-sentence">
+              <div class="de">Was kostet das? — Das kostet drei Euro.</div>
+              <div class="phonics">/vas kos-tet das? — das kos-tet dry oy-ro/</div>
+              <div class="hi">Iska kya price hai? — Teen Euro ka hai.</div>
+            </div>
+          </div>
+
+          <div class="section-title">🃏 Numbers Flashcards</div>
+          <p class="fc-hint">Click karo! German number dekho, phir Hindi!</p>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">fünf</div><div class="fc-phonics">/fuenf/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">5 — Paanch</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">zwölf</div><div class="fc-phonics">/tsvoelf/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">12 — Baarah</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">dreißig</div><div class="fc-phonics">/dry-sikh/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">30 — Tees</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">hundert</div><div class="fc-phonics">/hun-dert/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">100 — Sau</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Number Practice!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Zwanzig" ka matlab kya hai?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) 12</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) 20</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) 22</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">German mein 7 ko kya kehte hain?</div>
+              <input class="fill-input" id="fb_d2" placeholder="Type karo..." />
+              <button class="check-btn" onclick="checkFill('fb_d2','sieben','ar_d2')">Check ✓</button>
+              <div class="answer-reveal" id="ar_d2">✅ Bilkul sahi! sieben = 7, pronunciation: /zee-ben/</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card" data-phase="1">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">3</div>
+          <div class="day-title-area">
+            <h3>🎤 Meri Pehchaan — Sprechen Part 1 Script</h3>
+            <div class="day-subtitle">25 Points ka Gift — Pre-memorize kar lo! Exam mein pura score!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Day 2 Recap — Numbers!</h4>
+              <p>Tune seekha: 1-1000 tak numbers, pattern yaad kiya (ones pehle, tens baad mein — "einundzwanzig" = 21), phone number bolne ka tarika "Wie viel kostet das?" — Aaj ek baar mentally repeat karo!</p>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">🎯</span>
+            <div><strong>Exam Strategy:</strong> Speaking Part 1 mein apna introduction pura memorize kar lo — yeh exam ka sabse easy "25 points ka gift" hai! Examiner koi complicated question nahi karta, bas tumhara introduction sunna chahta hai.</div>
+          </div>
+
+          <div class="section-title">🎤 Personal Information Vocabulary</div>
+          <div class="vocab-grid">
+            <div class="vocab-item"><div class="german">der Name</div><div class="phonics">/der nah-meh/</div><div class="hindi">naam</div><span class="gender-tag der">der</span></div>
+            <div class="vocab-item"><div class="german">das Alter</div><div class="phonics">/das al-ter/</div><div class="hindi">umar</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">das Land</div><div class="phonics">/das lant/</div><div class="hindi">desh</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">die Stadt</div><div class="phonics">/dee shtat/</div><div class="hindi">sheher</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">die Sprache</div><div class="phonics">/dee shpra-kheh/</div><div class="hindi">bhaasha</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">der Beruf</div><div class="phonics">/der beh-roof/</div><div class="hindi">peshaa/job</div><span class="gender-tag der">der</span></div>
+            <div class="vocab-item"><div class="german">das Hobby</div><div class="phonics">/das hob-ee/</div><div class="hindi">hobby</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">die Familie</div><div class="phonics">/dee fa-mee-lee-eh/</div><div class="hindi">parivaar</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">Indien</div><div class="phonics">/een-dee-en/</div><div class="hindi">India</div></div>
+            <div class="vocab-item"><div class="german">der Student</div><div class="phonics">/der shtu-dent/</div><div class="hindi">student</div><span class="gender-tag der">der</span></div>
+          </div>
+
+          <div class="speaking-template">
+            <h4>🎤 Pura Introduction Script — Memorize Karo!</h4>
+            <div class="speech-line">
+              <div class="speech-num">1</div>
+              <div class="speech-content">
+                <div class="de">Hallo! Mein Name ist [Tumhara Naam].</div>
+                <div class="phonics">/hal-oh! mayn nah-meh ist .../</div>
+                <div class="hi">Hello! Mera naam hai...</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">2</div>
+              <div class="speech-content">
+                <div class="de">Ich bin [Umar] Jahre alt.</div>
+                <div class="phonics">/ikh bin ... yah-reh alt/</div>
+                <div class="hi">Main ... saal ka hoon.</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">3</div>
+              <div class="speech-content">
+                <div class="de">Ich komme aus Indien. Ich wohne in Chandigarh.</div>
+                <div class="phonics">/ikh kom-eh ows een-dee-en. ikh voh-neh in .../</div>
+                <div class="hi">Main India se hoon. Main Chandigarh mein rehta/rehti hoon.</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">4</div>
+              <div class="speech-content">
+                <div class="de">Ich spreche Hindi und ein bisschen Englisch.</div>
+                <div class="phonics">/ikh shprekh-eh hin-dee unt ayn bis-khen eng-lish/</div>
+                <div class="hi">Main Hindi bolti/bolta hoon aur thodi English bhi.</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">5</div>
+              <div class="speech-content">
+                <div class="de">Ich bin Student/Studentin. Ich lerne Deutsch.</div>
+                <div class="phonics">/ikh bin shtu-dent/shtu-den-tin. ikh ler-neh doytsh/</div>
+                <div class="hi">Main student hoon. Main German seekh raha/rahi hoon.</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">6</div>
+              <div class="speech-content">
+                <div class="de">Mein Hobby ist Musik hören und Lesen.</div>
+                <div class="phonics">/mayn hob-ee ist mu-zeek hoe-ren unt lay-zen/</div>
+                <div class="hi">Meri hobby music sunna aur padhna hai.</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">7</div>
+              <div class="speech-content">
+                <div class="de">Ich habe eine Schwester und einen Bruder.</div>
+                <div class="phonics">/ikh hah-beh ay-neh shves-ter unt ay-nen broo-der/</div>
+                <div class="hi">Mere ek behen aur ek bhai hai.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title">🃏 Intro Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich komme aus...</div><div class="fc-phonics">/ikh kom-eh ows/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Main ... se hoon</div><div class="fc-example">Ich komme aus Indien</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich wohne in...</div><div class="fc-phonics">/ikh voh-neh in/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Main ... mein rehta hoon</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich spreche...</div><div class="fc-phonics">/ikh shprekh-eh/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Main ... bolta hoon</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Mein Hobby ist...</div><div class="fc-phonics">/mayn hob-ee ist/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Meri hobby hai...</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Practice Karo!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Ich komme aus Indien" ka kya matlab hai?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) Main India mein rehta hoon</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) Main India se hoon</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) Mujhe India pasand hai</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">"Main 18 saal ka hoon" ko German mein kaise bolenge? Shuru karo: "Ich bin ___"</div>
+              <input class="fill-input" id="fb_d3" placeholder="Type karo..." />
+              <button class="check-btn" onclick="checkFill('fb_d3','18 jahre alt','ar_d3')">Check ✓</button>
+              <div class="answer-reveal" id="ar_d3">✅ "Ich bin achtzehn Jahre alt." — Yaad rakho: Jahre = years, alt = old</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-card" data-phase="1">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">4</div>
+          <div class="day-title-area">
+            <h3>⚡ Sein & Haben — Power Verbs Seekho</h3>
+            <div class="day-subtitle">German ki neenv — "hona" aur "paas hona"</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Day 3 Recap — Apna Introduction!</h4>
+              <p>Tune kal seekha: personal vocab (Name, Alter, Land, Beruf, Hobby), aur pura 7-sentence introduction script. Kya tune ise mirror ke saamne bol ke practice kiya? Aaj bhi 3 baar bolo!</p>
+            </div>
+          </div>
+
+          <div class="grammar-box">
+            <h4>⚡ SEIN (to be) — "hona" — Conjugation</h4>
+            <table class="conj-table">
+              <tr><th>Pronoun</th><th>Sein</th><th>Phonics</th><th>Meaning</th></tr>
+              <tr><td>ich</td><td>bin</td><td>/bin/</td><td>main hoon</td></tr>
+              <tr><td>du</td><td>bist</td><td>/bist/</td><td>tu hai</td></tr>
+              <tr><td>er/sie/es</td><td>ist</td><td>/ist/</td><td>woh hai</td></tr>
+              <tr><td>wir</td><td>sind</td><td>/zint/</td><td>hum hain</td></tr>
+              <tr><td>ihr</td><td>seid</td><td>/zayt/</td><td>tum log ho</td></tr>
+              <tr><td>sie/Sie</td><td>sind</td><td>/zint/</td><td>woh/aap hain</td></tr>
+            </table>
+          </div>
+
+          <div class="grammar-box">
+            <h4>⚡ HABEN (to have) — "paas hona" — Conjugation</h4>
+            <table class="conj-table">
+              <tr><th>Pronoun</th><th>Haben</th><th>Phonics</th><th>Meaning</th></tr>
+              <tr><td>ich</td><td>habe</td><td>/hah-beh/</td><td>mere paas hai</td></tr>
+              <tr><td>du</td><td>hast</td><td>/hast/</td><td>tere paas hai</td></tr>
+              <tr><td>er/sie/es</td><td>hat</td><td>/hat/</td><td>uske paas hai</td></tr>
+              <tr><td>wir</td><td>haben</td><td>/hah-ben/</td><td>hamare paas hai</td></tr>
+              <tr><td>ihr</td><td>habt</td><td>/habt/</td><td>tumhare paas hai</td></tr>
+              <tr><td>sie/Sie</td><td>haben</td><td>/hah-ben/</td><td>unke/aapke paas hai</td></tr>
+            </table>
+          </div>
+
+          <div class="section-title">📝 Example Sentences</div>
+          <div class="example-sentence">
+            <div class="de">Ich bin Student. Ich habe ein Buch.</div>
+            <div class="phonics">/ikh bin shtu-dent. ikh hah-beh ayn buhkh/</div>
+            <div class="hi">Main student hoon. Mere paas ek kitab hai.</div>
+          </div>
+          <div class="example-sentence">
+            <div class="de">Er ist Lehrer. Er hat eine Familie.</div>
+            <div class="phonics">/er ist lay-rer. er hat ay-neh fa-mee-lee-eh/</div>
+            <div class="hi">Woh teacher hai. Uske paas ek parivaar hai.</div>
+          </div>
+          <div class="example-sentence">
+            <div class="de">Wir sind aus Indien. Wir haben ein Haus.</div>
+            <div class="phonics">/veer zint ows een-dee-en. veer hah-ben ayn hows/</div>
+            <div class="hi">Hum India se hain. Hamare paas ek ghar hai.</div>
+          </div>
+
+          <div class="section-title">🃏 Verb Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">ich bin</div><div class="fc-phonics">/ikh bin/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Main hoon</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">du bist</div><div class="fc-phonics">/doo bist/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Tu hai</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">er hat</div><div class="fc-phonics">/er hat/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Uske paas hai</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">wir sind</div><div class="fc-phonics">/veer zint/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Hum hain</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Sein ya Haben?</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Main student hoon" — kaunsa verb use hoga?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'correct')">A) sein (bin)</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">B) haben (habe)</button>
+              </div>
+            </div>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Mere paas ek bhai hai" — kaunsa verb?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) sein</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) haben (habe)</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">"Woh (woh = er) student ___ " — blank fill karo (sein verb)</div>
+              <input class="fill-input" id="fb_d4" placeholder="Type karo..." />
+              <button class="check-btn" onclick="checkFill('fb_d4','ist','ar_d4')">Check ✓</button>
+              <div class="answer-reveal" id="ar_d4">✅ "Er ist Student." — er ke liye sein = ist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="day-card" data-phase="1">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">5</div>
+          <div class="day-title-area">
+            <h3>🏠🍕 Noun Gender — Der Die Das Seekho</h3>
+            <div class="day-subtitle">Food & Home Vocabulary — Articles ke saath yaad karo!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Day 4 Recap — Power Verbs!</h4>
+              <p>Tune seekha: SEIN (bin/bist/ist/sind/seid/sind) aur HABEN (habe/hast/hat/haben/habt/haben) — kya tune 10 sentences banaye? Aaj ek baar phir mentally revise karo!</p>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">🎨</span>
+            <div><strong>Color Trick:</strong> der = Blue (Masculine 💙), die = Red (Feminine ❤️), das = Green (Neuter 💚). Hamesha noun ke saath article yaad karo — kabhi akela noun mat yaad karo!</div>
+          </div>
+
+          <div class="section-title">🍕 Essen & Trinken (Food & Drink)</div>
+          <div class="vocab-grid">
+            <div class="vocab-item"><div class="german">das Brot</div><div class="phonics">/das broht/</div><div class="hindi">roti/bread</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">das Wasser</div><div class="phonics">/das vas-er/</div><div class="hindi">paani</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">der Kaffee</div><div class="phonics">/der kaf-ay/</div><div class="hindi">coffee</div><span class="gender-tag der">der</span></div>
+            <div class="vocab-item"><div class="german">die Milch</div><div class="phonics">/dee milkh/</div><div class="hindi">doodh</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">das Obst</div><div class="phonics">/das ohpst/</div><div class="hindi">phal (fruits)</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">das Fleisch</div><div class="phonics">/das flysh/</div><div class="hindi">maas/meat</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">der Tee</div><div class="phonics">/der tay/</div><div class="hindi">chai</div><span class="gender-tag der">der</span></div>
+            <div class="vocab-item"><div class="german">der Apfel</div><div class="phonics">/der ap-fel/</div><div class="hindi">seb/apple</div><span class="gender-tag der">der</span></div>
+          </div>
+
+          <div class="section-title">🏠 Wohnen (Home)</div>
+          <div class="vocab-grid">
+            <div class="vocab-item"><div class="german">das Haus</div><div class="phonics">/das hows/</div><div class="hindi">ghar</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">die Wohnung</div><div class="phonics">/dee voh-nung/</div><div class="hindi">apartment</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">das Zimmer</div><div class="phonics">/das tsim-er/</div><div class="hindi">kamra</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">die Küche</div><div class="phonics">/dee kue-kheh/</div><div class="hindi">rasoi/kitchen</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">das Bett</div><div class="phonics">/das bet/</div><div class="hindi">palang/bed</div><span class="gender-tag das">das</span></div>
+            <div class="vocab-item"><div class="german">der Tisch</div><div class="phonics">/der tish/</div><div class="hindi">mez/table</div><span class="gender-tag der">der</span></div>
+            <div class="vocab-item"><div class="german">der Stuhl</div><div class="phonics">/der shtool/</div><div class="hindi">kursi/chair</div><span class="gender-tag der">der</span></div>
+            <div class="vocab-item"><div class="german">die Miete</div><div class="phonics">/dee mee-teh/</div><div class="hindi">kiraya/rent</div><span class="gender-tag die">die</span></div>
+          </div>
+
+          <div class="section-title">🃏 Gender Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Kaffee</div><div class="fc-phonics">/kaf-ay/ — der/die/das?</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">💙 DER Kaffee</div><div class="fc-example">Masculine</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Küche</div><div class="fc-phonics">/kue-kheh/ — der/die/das?</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">❤️ DIE Küche</div><div class="fc-example">Feminine</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Bett</div><div class="fc-phonics">/bet/ — der/die/das?</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">💚 DAS Bett</div><div class="fc-example">Neuter</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Wohnung</div><div class="fc-phonics">/voh-nung/ — der/die/das?</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">❤️ DIE Wohnung</div><div class="fc-example">Feminine</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Gender Test!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Tisch" (table) ke saath kaunsa article aata hai?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'correct')">A) der Tisch</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">B) die Tisch</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) das Tisch</button>
+              </div>
+            </div>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: Paani ko German mein kya kehte hain?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) der Wasser</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">B) die Wasser</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">C) das Wasser</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 6 -->
+      <div class="day-card" data-phase="1">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">6</div>
+          <div class="day-title-area">
+            <h3>📐 SVO Sentences + Yes/No Questions</h3>
+            <div class="day-subtitle">German sentence ka basic structure — Verb always 2nd position!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Day 5 Recap — Noun Genders!</h4>
+              <p>Tune seekha: der (💙 masculine), die (❤️ feminine), das (💚 neuter) — food aur home vocab. Key vocab: das Haus, die Wohnung, der Kaffee, die Milch, das Brot. Aaj bhi ek baar flashcards dekho!</p>
+            </div>
+          </div>
+
+          <div class="grammar-box">
+            <h4>📐 SVO Rule — Subject • Verb (Position 2!) • Object</h4>
+            <div class="example-sentence">
+              <div class="de">Ich trinke Kaffee.</div>
+              <div class="phonics">/ikh trin-keh kaf-ay/</div>
+              <div class="hi">Main coffee peeta hoon. (S=Ich, V=trinke, O=Kaffee)</div>
+            </div>
+            <div class="example-sentence">
+              <div class="de">Er kauft Brot im Supermarkt.</div>
+              <div class="phonics">/er kowft broht im zoo-per-markt/</div>
+              <div class="hi">Woh supermarket se bread khareedta hai.</div>
+            </div>
+            <div class="tip-box" style="margin:10px 0;">
+              <span class="tip-icon">⚠️</span>
+              <div><strong>Golden Rule:</strong> German mein verb HAMESHA 2nd position pe hota hai — chahe sentence kuch bhi ho! Pehle time/place aane se verb position nahi badhta.</div>
+            </div>
+            <div class="example-sentence">
+              <div class="de">Heute kaufe ich Brot. (Heute = aaj — aagaya pehle, verb phir bhi 2nd!)</div>
+              <div class="phonics">/hoy-teh kow-feh ikh broht/</div>
+              <div class="hi">Aaj main bread khareedta hoon.</div>
+            </div>
+          </div>
+
+          <div class="grammar-box">
+            <h4>❓ Yes/No Questions — Verb Pehle!</h4>
+            <table class="conj-table">
+              <tr><th>Statement</th><th>Question</th></tr>
+              <tr><td>Du trinkst Kaffee.</td><td>Trinkst du Kaffee?</td></tr>
+              <tr><td>Er ist Student.</td><td>Ist er Student?</td></tr>
+              <tr><td>Sie hat ein Auto.</td><td>Hat sie ein Auto?</td></tr>
+            </table>
+          </div>
+
+          <div class="section-title">🃏 Sentence Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich esse Brot.</div><div class="fc-phonics">/ikh es-eh broht/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Main roti khata hoon</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Wir wohnen in Delhi.</div><div class="fc-phonics">/veer voh-nen in del-hee/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Hum Delhi mein rehte hain</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Sentence Structure Test!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: Sahi word order kaunsa hai?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) Ich Kaffee trinke.</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) Ich trinke Kaffee.</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) Kaffee Ich trinke.</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">"Kya tu student hai?" ko German mein: "___ du Student?"</div>
+              <input class="fill-input" id="fb_d6" placeholder="Type karo..." />
+              <button class="check-btn" onclick="checkFill('fb_d6','bist','ar_d6')">Check ✓</button>
+              <div class="answer-reveal" id="ar_d6">✅ "Bist du Student?" — Yes/No question mein verb pehle aata hai!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 7 -->
+      <div class="day-card" data-phase="1">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">7</div>
+          <div class="day-title-area">
+            <h3>🎮 Active Recovery Day — Revise & Play!</h3>
+            <div class="day-subtitle">Naya kuch nahi — sirf revise aur practice! Brain ko rest do!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🎉</span>
+            <div class="recap-content">
+              <h4>Week 1 Complete! Bahut Acha Kiya!</h4>
+              <p>Tune puri pehli week mein seekha: Alphabet + Phonics, Numbers 1-1000, Personal Introduction (7 sentences), SEIN & HABEN verbs, Noun Genders (der/die/das), SVO Sentence Structure aur Yes/No Questions!</p>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">😴</span>
+            <div><strong>Aaj ka Plan:</strong> Koi naya topic nahi! Sirf Duolingo ya Quizlet pe 30 min khelo. YouTube pe "Easy German" sunne se passive immersion hogi. Brain ko naya material process karne ka time do!</div>
+          </div>
+
+          <div class="section-title">📝 Week 1 Mega Review — Sab Yaad Karo!</div>
+
+          <div class="grammar-box">
+            <h4>🏆 Week 1 Complete Cheat Sheet</h4>
+            <table class="conj-table">
+              <tr><th>Topic</th><th>Key Points</th></tr>
+              <tr><td>Alphabet</td><td>W=/v/, V=/f/, Sch=/sh/, ß=/ss/, J=/y/, Ch=/kh/</td></tr>
+              <tr><td>Numbers</td><td>1-19 special, phir pattern (einundzwanzig = 21)</td></tr>
+              <tr><td>sein</td><td>bin/bist/ist/sind/seid/sind</td></tr>
+              <tr><td>haben</td><td>habe/hast/hat/haben/habt/haben</td></tr>
+              <tr><td>Gender</td><td>der💙/die❤️/das💚 — hamesha saath yaad karo!</td></tr>
+              <tr><td>SVO</td><td>Verb = ALWAYS 2nd position!</td></tr>
+            </table>
+          </div>
+
+          <div class="section-title">🃏 Mega Review Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich wohne in...</div><div class="fc-phonics">/ikh voh-neh in/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Main ... mein rehta hoon</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">sie hat</div><div class="fc-phonics">/zee hat/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Uske (feminine) paas hai</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">das Zimmer</div><div class="fc-phonics">/das tsim-er/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">💚 Kamra (neuter)</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Week 1 Final Test!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Wir ___ aus Indien" — sahi answer?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) bin</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) sind</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) ist</button>
+              </div>
+            </div>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "die Küche" ka matlab kya hai?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) Kamra</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) Rasoi/Kitchen</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) Ghar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end days-grid phase 1 -->
+  </div><!-- end phase 1 -->
+
+  <!-- ======================== PHASE 2 ======================== -->
+  <div class="phase-section" id="phase-2">
+    <div class="phase-header">
+      <div class="phase-banner" data-phase="2">
+        <div class="phase-num">02</div>
+        <div class="phase-info">
+          <h2>🗣️ Phase 2: Functional Communication</h2>
+          <p>Din 8-14 — Language se kaam karo! Khaana order karo, sawaal poocho, apna din describe karo!</p>
+        </div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <!-- DAY 8 -->
+      <div class="day-card" data-phase="2">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">8</div>
+          <div class="day-title-area">
+            <h3>🔄 Accusative Case — "den/einen" Seekho</h3>
+            <div class="day-subtitle">Masculine article der → den ho jaata hai Accusative mein!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Phase 1 Complete Recap!</h4>
+              <p>Week 1 mein tune: Alphabet, Numbers, Introduction Script (7 sentences), SEIN+HABEN verbs, Noun Genders (der💙/die❤️/das💚), aur SVO sentence structure seekha. Aaj se functional German shuru!</p>
+            </div>
+          </div>
+
+          <div class="grammar-box">
+            <h4>🔄 Accusative Case — Object ke liye</h4>
+            <table class="conj-table">
+              <tr><th>Gender</th><th>Nominative (Subject)</th><th>Accusative (Object)</th></tr>
+              <tr><td>💙 Masculine</td><td>der / ein</td><td>den / einen ← CHANGE!</td></tr>
+              <tr><td>❤️ Feminine</td><td>die / eine</td><td>die / eine (same!)</td></tr>
+              <tr><td>💚 Neuter</td><td>das / ein</td><td>das / ein (same!)</td></tr>
+            </table>
+          </div>
+
+          <div class="example-sentence">
+            <div class="de">Ich kaufe den Kaffee. (der Kaffee → den Kaffee)</div>
+            <div class="phonics">/ikh kow-feh den kaf-ay/</div>
+            <div class="hi">Main coffee khareed raha hoon. (Masculine → den!)</div>
+          </div>
+          <div class="example-sentence">
+            <div class="de">Ich esse die Pizza. (die Pizza → die Pizza, same!)</div>
+            <div class="phonics">/ikh es-eh dee peets-ah/</div>
+            <div class="hi">Main pizza kha raha hoon. (Feminine → die, no change!)</div>
+          </div>
+          <div class="example-sentence">
+            <div class="de">Er hat einen Hund. (ein Hund → einen Hund)</div>
+            <div class="phonics">/er hat ay-nen hunt/</div>
+            <div class="hi">Uske paas ek kutta hai. (Masculine → einen!)</div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <div><strong>Sirf Masculine Badlta Hai!</strong> der → den, ein → einen. Feminine aur Neuter bilkul same rehte hain. Bas masculine yaad karo!</div>
+          </div>
+
+          <div class="section-title">🃏 Accusative Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">der Kaffee</div><div class="fc-phonics">Object mein?</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">→ den Kaffee</div><div class="fc-example">der → den!</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">die Milch</div><div class="fc-phonics">Object mein?</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">→ die Milch (same!)</div><div class="fc-example">Feminine nahi bhadlta!</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Accusative Test!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Ich kaufe ___ Apfel" (der Apfel — masculine) — blank fill?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) der</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) den</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) die</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">"Ich habe ___ Bruder" (ein Bruder — masculine, accusative)</div>
+              <input class="fill-input" id="fb_d8" placeholder="einen ya einen?" />
+              <button class="check-btn" onclick="checkFill('fb_d8','einen','ar_d8')">Check ✓</button>
+              <div class="answer-reveal" id="ar_d8">✅ "Ich habe einen Bruder." — ein → einen (masculine accusative!)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 9 -->
+      <div class="day-card" data-phase="2">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">9</div>
+          <div class="day-title-area">
+            <h3>🎯 Modal Verbs — Können, Möchten, Müssen</h3>
+            <div class="day-subtitle">Exam mein Requests ke liye MUST! Speaking Part 3 ka key!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Day 8 Recap — Accusative!</h4>
+              <p>Kal tune seekha: Sirf masculine article change hota hai accusative mein: der→den, ein→einen. Feminine aur neuter same rehte hain. Yaad rakho: "Ich kaufe den Kaffee" (masculine object!)</p>
+            </div>
+          </div>
+
+          <div class="grammar-box">
+            <h4>🎯 KÖNNEN (can/sakna) Conjugation</h4>
+            <table class="conj-table">
+              <tr><th>Pronoun</th><th>Können</th><th>Phonics</th></tr>
+              <tr><td>ich</td><td>kann</td><td>/kan/</td></tr>
+              <tr><td>du</td><td>kannst</td><td>/kanst/</td></tr>
+              <tr><td>er/sie</td><td>kann</td><td>/kan/</td></tr>
+              <tr><td>wir</td><td>können</td><td>/koe-nen/</td></tr>
+            </table>
+          </div>
+
+          <div class="grammar-box">
+            <h4>🎯 MÖCHTEN (would like/chahna) — Polite Request!</h4>
+            <table class="conj-table">
+              <tr><th>Pronoun</th><th>Möchten</th><th>Phonics</th></tr>
+              <tr><td>ich</td><td>möchte</td><td>/moekhh-teh/</td></tr>
+              <tr><td>du</td><td>möchtest</td><td>/moekhh-test/</td></tr>
+              <tr><td>er/sie</td><td>möchte</td><td>/moekhh-teh/</td></tr>
+              <tr><td>wir</td><td>möchten</td><td>/moekhh-ten/</td></tr>
+            </table>
+          </div>
+
+          <div class="grammar-box">
+            <h4>🎯 MÜSSEN (must/zaroori hai) Conjugation</h4>
+            <table class="conj-table">
+              <tr><th>Pronoun</th><th>Müssen</th><th>Phonics</th></tr>
+              <tr><td>ich</td><td>muss</td><td>/mus/</td></tr>
+              <tr><td>du</td><td>musst</td><td>/must/</td></tr>
+              <tr><td>er/sie</td><td>muss</td><td>/mus/</td></tr>
+              <tr><td>wir</td><td>müssen</td><td>/mue-sen/</td></tr>
+            </table>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">📌</span>
+            <div><strong>Modal Verb Rule:</strong> Modal verb 2nd position pe aata hai, aur main verb (infinitive) SENTENCE KE END mein jaata hai! "Ich kann Deutsch sprechen." (sprechen = end mein!)</div>
+          </div>
+
+          <div class="section-title">📝 Exam-Ready Sentences</div>
+          <div class="example-sentence">
+            <div class="de">Kann ich bitte Ihr Telefon benutzen?</div>
+            <div class="phonics">/kan ikh bit-eh eer tele-fon be-nut-zen/</div>
+            <div class="hi">Kya main aapka phone use kar sakta hoon? (Exam Speaking Part 3!)</div>
+          </div>
+          <div class="example-sentence">
+            <div class="de">Ich möchte bitte einen Kaffee.</div>
+            <div class="phonics">/ikh moekhh-teh bit-eh ay-nen kaf-ay/</div>
+            <div class="hi">Mujhe ek coffee chahiye please. (Restaurant ordering!)</div>
+          </div>
+          <div class="example-sentence">
+            <div class="de">Ich muss jetzt gehen.</div>
+            <div class="phonics">/ikh mus yetst gay-en/</div>
+            <div class="hi">Mujhe abhi jaana padega.</div>
+          </div>
+
+          <div class="speaking-template">
+            <h4>🎤 Speaking Part 3 — Request Formulas (Memorize!)</h4>
+            <div class="speech-line">
+              <div class="speech-num">1</div>
+              <div class="speech-content">
+                <div class="de">Haben Sie bitte [item]?</div>
+                <div class="phonics">/hah-ben zee bit-eh .../</div>
+                <div class="hi">Kya aapke paas [cheez] hai please?</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">2</div>
+              <div class="speech-content">
+                <div class="de">Kann ich bitte [item] haben?</div>
+                <div class="phonics">/kan ikh bit-eh ... hah-ben/</div>
+                <div class="hi">Kya main [cheez] le sakta hoon please?</div>
+              </div>
+            </div>
+            <div class="speech-line">
+              <div class="speech-num">3</div>
+              <div class="speech-content">
+                <div class="de">Geben Sie mir bitte...</div>
+                <div class="phonics">/gay-ben zee meer bit-eh/</div>
+                <div class="hi">Mujhe please dein... (formal request)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title">🃏 Modal Verb Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich kann...</div><div class="fc-phonics">/ikh kan/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Main... sakta hoon</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich möchte...</div><div class="fc-phonics">/ikh moekhh-teh/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Mujhe... chahiye</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Ich muss...</div><div class="fc-phonics">/ikh mus/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Mujhe... karna padega</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ Modal Verb Practice!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Ich ___ bitte einen Tee." (Mujhe please ek chai chahiye) — kaunsa modal?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) kann</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) möchte</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) muss</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">"Kya main aapka phone use kar sakta hoon?" = "Kann ich bitte Ihr Telefon ___?" (verb end mein!)</div>
+              <input class="fill-input" id="fb_d9" placeholder="Type karo..." />
+              <button class="check-btn" onclick="checkFill('fb_d9','benutzen','ar_d9')">Check ✓</button>
+              <div class="answer-reveal" id="ar_d9">✅ "Kann ich bitte Ihr Telefon benutzen?" — Verb always sentence ke end mein with modal!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 10 -->
+      <div class="day-card" data-phase="2">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">10</div>
+          <div class="day-title-area">
+            <h3>❓ W-Fragen — 6 Key Questions Seekho</h3>
+            <div class="day-subtitle">Wer, Was, Wo, Woher, Wann, Wie — exam mein hamesha aate hain!</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box">
+            <span class="recap-icon">🔄</span>
+            <div class="recap-content">
+              <h4>Day 9 Recap — Modal Verbs!</h4>
+              <p>Tune seekha: können (can), möchten (would like), müssen (must) — aur modal verb ke saath main verb sentence ke end mein aata hai. "Ich möchte Kaffee kaufen." Ab ye 3 modal verbs aur Speaking Part 3 formulas pakke karo!</p>
+            </div>
+          </div>
+
+          <div class="grammar-box">
+            <h4>❓ W-Fragen — Question Words</h4>
+            <table class="conj-table">
+              <tr><th>Question Word</th><th>Phonics</th><th>Matlab</th><th>Example</th></tr>
+              <tr><td>Wer?</td><td>/vair/</td><td>Kaun?</td><td>Wer ist das? — Kaun hai ye?</td></tr>
+              <tr><td>Was?</td><td>/vas/</td><td>Kya?</td><td>Was machst du? — Tu kya kar raha hai?</td></tr>
+              <tr><td>Wo?</td><td>/voh/</td><td>Kahan?</td><td>Wo wohnst du? — Tu kahan rehta hai?</td></tr>
+              <tr><td>Woher?</td><td>/voh-hair/</td><td>Kahan se?</td><td>Woher kommst du? — Tu kahan se hai?</td></tr>
+              <tr><td>Wann?</td><td>/van/</td><td>Kab?</td><td>Wann kommst du? — Tu kab aayega?</td></tr>
+              <tr><td>Wie?</td><td>/vee/</td><td>Kaise/Kitna?</td><td>Wie heißt du? — Tera naam kya hai?</td></tr>
+              <tr><td>Wie viel?</td><td>/vee feel/</td><td>Kitna/Kitne?</td><td>Wie viel kostet das? — Iska kya price hai?</td></tr>
+            </table>
+          </div>
+
+          <div class="section-title">🃏 W-Question Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Wo wohnst du?</div><div class="fc-phonics">/voh vohnst doo/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Tu kahan rehta hai?</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Woher kommen Sie?</div><div class="fc-phonics">/voh-hair kom-en zee/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Aap kahan se hain? (formal)</div></div>
+              </div>
+            </div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-front"><div class="fc-german">Wie heißen Sie?</div><div class="fc-phonics">/vee hay-sen zee/</div></div>
+                <div class="flashcard-back"><div class="fc-hindi">Aapka naam kya hai? (formal)</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-section">
+            <h4>⚡ W-Fragen Practice!</h4>
+            <div class="quiz-question">
+              <div class="quiz-q">Q: "Kahan se ho?" ko German mein kaise poochte hain?</div>
+              <div class="quiz-options">
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">A) Wo kommst du?</button>
+                <button class="quiz-option" onclick="checkQ(this,'correct')">B) Woher kommst du?</button>
+                <button class="quiz-option" onclick="checkQ(this,'wrong')">C) Wer bist du?</button>
+              </div>
+            </div>
+            <div class="fill-blank">
+              <div class="fill-q">"Price kya hai?" = "___ viel kostet das?"</div>
+              <input class="fill-input" id="fb_d10" placeholder="Type karo..." />
+              <button class="check-btn" onclick="checkFill('fb_d10','wie','ar_d10')">Check ✓</button>
+              <div class="answer-reveal" id="ar_d10">✅ "Wie viel kostet das?" — Shopping aur exam dono mein useful!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 11-14 condensed -->
+      <div class="day-card" data-phase="2">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">11</div>
+          <div class="day-title-area">
+            <h3>🍽️ Essen & Einkaufen — Food + Shopping</h3>
+            <div class="day-subtitle">Restaurant mein order karna + supermarket vocab</div>
+          </div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 10 Recap — W-Fragen!</h4><p>Tune seekha: Wer/Was/Wo/Woher/Wann/Wie/Wie viel — ye saare question words exam mein hamesha aate hain. "Wie viel kostet das?" aur "Woher kommst du?" pakke karo!</p></div></div>
+          <div class="section-title">🍽️ Restaurant + Shopping Vocab</div>
+          <div class="vocab-grid">
+            <div class="vocab-item"><div class="german">die Speisekarte</div><div class="phonics">/dee shpy-ze-kar-teh/</div><div class="hindi">menu</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">bestellen</div><div class="phonics">/be-shtel-en/</div><div class="hindi">order karna</div></div>
+            <div class="vocab-item"><div class="german">die Rechnung</div><div class="phonics">/dee rekh-nung/</div><div class="hindi">bill</div><span class="gender-tag die">die</span></div>
+            <div class="vocab-item"><div class="german">der Supermarkt</div><div class="phonics">/der zoo-per-markt/</div><div class="hindi">supermarket</div><span class="gender-tag der">der</span></div>
+            <div class="vocab-item"><div class="german">kaufen</div><div class="phonics">/kow-fen/</div><div class="hindi">kharidna</div></div>
+            <div class="vocab-item"><div class="german">teuer</div><div class="phonics">/toy-er/</div><div class="hindi">mahenga</div></div>
+            <div class="vocab-item"><div class="german">billig</div><div class="phonics">/bil-ikh/</div><div class="hindi">sasta</div></div>
+            <div class="vocab-item"><div class="german">der Euro</div><div class="phonics">/der oy-ro/</div><div class="hindi">Euro (currency)</div><span class="gender-tag der">der</span></div>
+          </div>
+          <div class="speaking-template">
+            <h4>🎤 Restaurant Conversation</h4>
+            <div class="speech-line"><div class="speech-num">👤</div><div class="speech-content"><div class="de">Ich möchte bitte die Speisekarte.</div><div class="phonics">/ikh moekhh-teh bit-eh dee shpy-ze-kar-teh/</div><div class="hi">Mujhe please menu chahiye.</div></div></div>
+            <div class="speech-line"><div class="speech-num">👤</div><div class="speech-content"><div class="de">Ich nehme eine Pizza, bitte.</div><div class="phonics">/ikh nay-meh ay-neh peets-ah bit-eh/</div><div class="hi">Main ek pizza lunga please.</div></div></div>
+            <div class="speech-line"><div class="speech-num">👤</div><div class="speech-content"><div class="de">Die Rechnung, bitte!</div><div class="phonics">/dee rekh-nung bit-eh/</div><div class="hi">Bill please!</div></div></div>
+          </div>
+          <div class="section-title">🃏 Food Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">die Rechnung</div><div class="fc-phonics">/rekh-nung/</div></div><div class="flashcard-back"><div class="fc-hindi">Bill</div><div class="fc-example">Die Rechnung bitte!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">teuer</div><div class="fc-phonics">/toy-er/</div></div><div class="flashcard-back"><div class="fc-hindi">Mahenga</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Wie viel kostet das?</div><div class="fc-phonics">/vee feel kos-tet das/</div></div><div class="flashcard-back"><div class="fc-hindi">Iska kya price hai?</div></div></div></div>
+          </div>
+          <div class="practice-section">
+            <h4>⚡ Shopping Practice!</h4>
+            <div class="quiz-question"><div class="quiz-q">Q: Restaurant mein bill maangne ke liye kya kahein?</div><div class="quiz-options"><button class="quiz-option" onclick="checkQ(this,'wrong')">A) Die Speisekarte, bitte!</button><button class="quiz-option" onclick="checkQ(this,'correct')">B) Die Rechnung, bitte!</button><button class="quiz-option" onclick="checkQ(this,'wrong')">C) Ich möchte essen!</button></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="2">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">12</div>
+          <div class="day-title-area"><h3>🕐 Uhrzeit & Datum — Time & Dates</h3><div class="day-subtitle">Listening exam mein numbers + time bahut aata hai!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 11 Recap — Food & Shopping!</h4><p>Tune seekha: Restaurant vocab (Speisekarte, bestellen, Rechnung), shopping phrases (Wie viel kostet das? Ich möchte...), teuer/billig. Practice: Mirror ke saamne ek restaurant conversation bolo!</p></div></div>
+          <div class="grammar-box">
+            <h4>🕐 Time Bolne Ka Tarika</h4>
+            <table class="conj-table">
+              <tr><th>Time</th><th>German</th><th>Phonics</th><th>Hindi</th></tr>
+              <tr><td>8:00</td><td>Es ist acht Uhr.</td><td>/es ist akht oor/</td><td>Aath baj gaye.</td></tr>
+              <tr><td>8:15</td><td>Es ist Viertel nach acht.</td><td>/feer-tel nakh akht/</td><td>Sawa aath.</td></tr>
+              <tr><td>8:30</td><td>Es ist halb neun.</td><td>/halp noyn/</td><td>Saade aath! (Half to 9!)</td></tr>
+              <tr><td>8:45</td><td>Es ist Viertel vor neun.</td><td>/feer-tel for noyn/</td><td>Paune nau.</td></tr>
+            </table>
+          </div>
+          <div class="tip-box"><span class="tip-icon">⚠️</span><div><strong>"halb" Trick:</strong> "halb neun" matlab 8:30 — yani "9 baj ke adha" (9 ki taraf half)! Indian time se ulta sochna padta hai!</div></div>
+          <div class="grammar-box">
+            <h4>📅 Months + Days</h4>
+            <table class="conj-table">
+              <tr><th>Mahine</th><th>German</th><th>Din</th><th>German</th></tr>
+              <tr><td>January</td><td>Januar /ya-nu-ar/</td><td>Monday</td><td>Montag /mon-tak/</td></tr>
+              <tr><td>February</td><td>Februar /fay-bru-ar/</td><td>Tuesday</td><td>Dienstag /deens-tak/</td></tr>
+              <tr><td>March</td><td>März /merts/</td><td>Wednesday</td><td>Mittwoch /mit-vokh/</td></tr>
+              <tr><td>June</td><td>Juni /yoo-nee/</td><td>Saturday</td><td>Samstag /zams-tak/</td></tr>
+              <tr><td>July</td><td>Juli /yoo-lee/</td><td>Sunday</td><td>Sonntag /zon-tak/</td></tr>
+            </table>
+          </div>
+          <div class="section-title">🃏 Time Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">halb neun</div><div class="fc-phonics">/halp noyn/</div></div><div class="flashcard-back"><div class="fc-hindi">8:30 — NOT 9:30!</div><div class="fc-example">9 baj ke adha = 8:30</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Viertel nach acht</div><div class="fc-phonics">/feer-tel nakh akht/</div></div><div class="flashcard-back"><div class="fc-hindi">8:15 — Sawa aath</div></div></div></div>
+          </div>
+          <div class="practice-section">
+            <h4>⚡ Time Test!</h4>
+            <div class="quiz-question"><div class="quiz-q">Q: "halb neun" matlab kya hota hai?</div><div class="quiz-options"><button class="quiz-option" onclick="checkQ(this,'wrong')">A) 9:30</button><button class="quiz-option" onclick="checkQ(this,'correct')">B) 8:30</button><button class="quiz-option" onclick="checkQ(this,'wrong')">C) 9:00</button></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="2">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">13-14</div>
+          <div class="day-title-area"><h3>📅 Daily Routine + Recovery Day</h3><div class="day-subtitle">Separable verbs seekho + Week 2 active recovery!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 12 Recap — Time & Dates!</h4><p>Tune seekha: Time bolne ka tarika (halb, Viertel nach, Viertel vor), months aur weekdays. Sabse important trick: "halb neun" = 8:30, 9:30 nahi! Aur Montag se Sonntag tak weekdays!</p></div></div>
+          <div class="section-title">📅 Separable Verbs — Daily Routine</div>
+          <div class="vocab-grid">
+            <div class="vocab-item"><div class="german">aufstehen</div><div class="phonics">/owf-shtay-en/</div><div class="hindi">uthna (get up)</div></div>
+            <div class="vocab-item"><div class="german">fernsehen</div><div class="phonics">/fern-zay-en/</div><div class="hindi">TV dekhna</div></div>
+            <div class="vocab-item"><div class="german">anrufen</div><div class="phonics">/an-roo-fen/</div><div class="hindi">call karna</div></div>
+            <div class="vocab-item"><div class="german">einkaufen</div><div class="phonics">/ayn-kow-fen/</div><div class="hindi">shopping karna</div></div>
+            <div class="vocab-item"><div class="german">abfahren</div><div class="phonics">/ap-fah-ren/</div><div class="hindi">nikalna/depart</div></div>
+            <div class="vocab-item"><div class="german">anfangen</div><div class="phonics">/an-fang-en/</div><div class="hindi">shuru karna</div></div>
+          </div>
+          <div class="tip-box"><span class="tip-icon">⚡</span><div><strong>Separable Verb Rule:</strong> Ye verb sentence mein split ho jaate hain! "Ich stehe um 7 Uhr auf." (auf peeche chala jaata hai!)</div></div>
+          <div class="example-sentence"><div class="de">Ich stehe um sieben Uhr auf.</div><div class="phonics">/ikh shtay-eh um zee-ben oor owf/</div><div class="hi">Main saat baje uthta hoon. (auf sentence ke end mein!)</div></div>
+          <div class="tip-box"><span class="tip-icon">📺</span><div><strong>Day 14 — Recovery:</strong> Aaj "Easy German" YouTube channel pe 1 ghanta sunno. Koi naya topic nahi — sirf immersion! Brain ko digest karne do jo tune Week 2 mein seekha!</div></div>
+          <div class="section-title">🃏 Daily Routine Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">aufstehen</div><div class="fc-phonics">/owf-shtay-en/</div></div><div class="flashcard-back"><div class="fc-hindi">Uthna — "auf" end mein!</div><div class="fc-example">Ich stehe auf.</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">fernsehen</div><div class="fc-phonics">/fern-zay-en/</div></div><div class="flashcard-back"><div class="fc-hindi">TV dekhna — "fern" end mein!</div><div class="fc-example">Ich sehe fern.</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 2 -->
+
+  <!-- ======================== PHASE 3 ======================== -->
+  <div class="phase-section" id="phase-3">
+    <div class="phase-header">
+      <div class="phase-banner" data-phase="3">
+        <div class="phase-num">03</div>
+        <div class="phase-info">
+          <h2>✍️ Phase 3: Writing & Scenario Training</h2>
+          <p>Din 15-21 — Likhne ka practice! Emails, forms, speaking drills — productive skills pe focus!</p>
+        </div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <div class="day-card" data-phase="3">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">15</div>
+          <div class="day-title-area"><h3>📝 Form Filling — Schreiben Teil 1</h3><div class="day-subtitle">Name, Vorname, Geburtsdatum, PLZ, Ort — Practice!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Phase 2 Complete Recap!</h4><p>Week 2 mein tune seekha: Accusative case (der→den), Modal verbs (können/möchten/müssen), W-Fragen (Wer/Was/Wo/Woher/Wann/Wie), Food & Shopping vocab, Time bolna (halb/Viertel), aur Separable verbs. Ab productive skills shuru!</p></div></div>
+          <div class="grammar-box">
+            <h4>📝 Form Fields — Kya Kya Aata Hai?</h4>
+            <table class="conj-table">
+              <tr><th>Field</th><th>German</th><th>Phonics</th><th>Matlab</th></tr>
+              <tr><td>First Name</td><td>Vorname</td><td>/for-nah-meh/</td><td>Pehla naam</td></tr>
+              <tr><td>Last Name</td><td>Nachname/Familienname</td><td>/nakh-nah-meh/</td><td>Surname</td></tr>
+              <tr><td>Date of Birth</td><td>Geburtsdatum</td><td>/geh-burts-dah-tum/</td><td>Janam tithi</td></tr>
+              <tr><td>Postal Code</td><td>PLZ (Postleitzahl)</td><td>/post-layt-tsahl/</td><td>PIN code</td></tr>
+              <tr><td>City</td><td>Ort / Wohnort</td><td>/ort/</td><td>Sheher</td></tr>
+              <tr><td>Country</td><td>Land</td><td>/lant/</td><td>Desh</td></tr>
+              <tr><td>Phone</td><td>Telefon/Handynummer</td><td>/han-dee-numer/</td><td>Phone number</td></tr>
+              <tr><td>Email</td><td>E-Mail-Adresse</td><td>/ee-mayl/</td><td>Email</td></tr>
+            </table>
+          </div>
+          <div class="tip-box"><span class="tip-icon">✅</span><div><strong>Exam Strategy:</strong> Form filling mein information TEXT se extract karni hoti hai. Text padho, exact information dhoondo — apni taraf se kuch mat likhna! "No Inference Rule" follow karo!</div></div>
+          <div class="section-title">🃏 Form Field Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Geburtsdatum</div><div class="fc-phonics">/geh-burts-dah-tum/</div></div><div class="flashcard-back"><div class="fc-hindi">Date of Birth</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Vorname</div><div class="fc-phonics">/for-nah-meh/</div></div><div class="flashcard-back"><div class="fc-hindi">First Name</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">PLZ</div><div class="fc-phonics">/post-layt-tsahl/</div></div><div class="flashcard-back"><div class="fc-hindi">PIN Code (Postal Code)</div></div></div></div>
+          </div>
+          <div class="practice-section">
+            <h4>⚡ Form Filling Practice!</h4>
+            <div class="quiz-question"><div class="quiz-q">Q: "Geburtsdatum" form mein kya fill karna hoga?</div><div class="quiz-options"><button class="quiz-option" onclick="checkQ(this,'wrong')">A) Apna naam</button><button class="quiz-option" onclick="checkQ(this,'correct')">B) Apni date of birth</button><button class="quiz-option" onclick="checkQ(this,'wrong')">C) Apna sheher</button></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="3">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">16-17</div>
+          <div class="day-title-area"><h3>📧 Email Templates — Apology + Appointment</h3><div class="day-subtitle">30-word email ka formula — exam mein guaranteed marks!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 15 Recap — Form Filling!</h4><p>Tune seekha: Sabhi form fields (Vorname, Nachname, Geburtsdatum, PLZ, Ort, Land). Key rule: Text se exact info lo, apni taraf se kuch mat likhna! "No Inference Rule" — sirf jo text mein hai wahi likho.</p></div></div>
+          <div class="tip-box"><span class="tip-icon">🎯</span><div><strong>30-Word Rule:</strong> Email mein exactly 30 words likhne ki koshish karo. Zyada likhne se grammar mistakes badhti hain! Short, simple, SVO sentences use karo.</div></div>
+          <div class="speaking-template">
+            <h4>📧 Template 1: Apology Email (Maafi ki email)</h4>
+            <div class="speech-line"><div class="speech-num">1</div><div class="speech-content"><div class="de">Liebe Frau Müller, / Lieber Herr Schmidt,</div><div class="phonics">/lee-beh frow / lee-ber her/</div><div class="hi">Dear Mrs. / Dear Mr. (Salutation)</div></div></div>
+            <div class="speech-line"><div class="speech-num">2</div><div class="speech-content"><div class="de">Ich bin leider krank und kann nicht kommen.</div><div class="phonics">/ikh bin ly-der krank unt kan nikht kom-en/</div><div class="hi">Main unfortunately bimaar hoon aur aa nahi sakta/sakti.</div></div></div>
+            <div class="speech-line"><div class="speech-num">3</div><div class="speech-content"><div class="de">Bitte entschuldigen Sie mich.</div><div class="phonics">/bit-eh ent-shul-di-gen zee mikh/</div><div class="hi">Please mujhe maaf karein.</div></div></div>
+            <div class="speech-line"><div class="speech-num">4</div><div class="speech-content"><div class="de">Viele Grüße, [Tumhara Naam]</div><div class="phonics">/fee-leh grue-seh/</div><div class="hi">Best regards, [Naam] (Closing)</div></div></div>
+          </div>
+          <div class="speaking-template">
+            <h4>📧 Template 2: Appointment Reschedule (Appointment Email)</h4>
+            <div class="speech-line"><div class="speech-num">1</div><div class="speech-content"><div class="de">Liebe Frau Müller,</div><div class="phonics">/lee-beh frow mue-ler/</div><div class="hi">Dear Mrs. Müller,</div></div></div>
+            <div class="speech-line"><div class="speech-num">2</div><div class="speech-content"><div class="de">Ich kann leider nicht kommen. Ich bin krank.</div><div class="phonics">/ikh kan ly-der nikht kom-en. ikh bin krank/</div><div class="hi">Main unfortunately nahi aa sakta. Main bimaar hoon.</div></div></div>
+            <div class="speech-line"><div class="speech-num">3</div><div class="speech-content"><div class="de">Können wir einen neuen Termin machen?</div><div class="phonics">/koe-nen veer ay-nen noy-en ter-min ma-khen/</div><div class="hi">Kya hum ek naya appointment le sakte hain?</div></div></div>
+            <div class="speech-line"><div class="speech-num">4</div><div class="speech-content"><div class="de">Viele Grüße, [Naam]</div><div class="phonics">/fee-leh grue-seh/</div><div class="hi">Best regards, [Naam]</div></div></div>
+          </div>
+          <div class="section-title">🃏 Email Template Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Ich bin krank.</div><div class="fc-phonics">/ikh bin krank/</div></div><div class="flashcard-back"><div class="fc-hindi">Main bimaar hoon.</div><div class="fc-example">Apology email!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Viele Grüße</div><div class="fc-phonics">/fee-leh grue-seh/</div></div><div class="flashcard-back"><div class="fc-hindi">Best regards (closing)</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">neuen Termin</div><div class="fc-phonics">/noy-en ter-min/</div></div><div class="flashcard-back"><div class="fc-hindi">New appointment</div></div></div></div>
+          </div>
+          <div class="practice-section">
+            <h4>⚡ Email Test!</h4>
+            <div class="quiz-question"><div class="quiz-q">Q: Email ki closing kaise likhte hain?</div><div class="quiz-options"><button class="quiz-option" onclick="checkQ(this,'wrong')">A) Tschüss!</button><button class="quiz-option" onclick="checkQ(this,'correct')">B) Viele Grüße,</button><button class="quiz-option" onclick="checkQ(this,'wrong')">C) Hallo!</button></div></div>
+            <div class="fill-blank"><div class="fill-q">Naya appointment maangne ke liye: "Können wir einen neuen ___ machen?"</div><input class="fill-input" id="fb_d16" placeholder="Type karo..." /><button class="check-btn" onclick="checkFill('fb_d16','termin','ar_d16')">Check ✓</button><div class="answer-reveal" id="ar_d16">✅ "Termin" = appointment. "Können wir einen neuen Termin machen?"</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="3">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">18-19</div>
+          <div class="day-title-area"><h3>💌 Invitation Email + Speaking Part 2 Drills</h3><div class="day-subtitle">Invitation reply + Word card Q&A practice!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 16-17 Recap — Email Templates!</h4><p>Tune seekha: Apology email template (Liebe... + bimaar + maafi + Viele Grüße), Appointment email (neuen Termin machen), aur 30-word rule. Kya tune dono templates memorize kar liye? Ek baar aur likhke dekho!</p></div></div>
+          <div class="speaking-template">
+            <h4>💌 Template 3: Invitation Reply</h4>
+            <div class="speech-line"><div class="speech-num">1</div><div class="speech-content"><div class="de">Liebe Sarah,</div><div class="phonics">/lee-beh/</div><div class="hi">Dear Sarah, (informal — "Liebe" for female, "Lieber" for male)</div></div></div>
+            <div class="speech-line"><div class="speech-num">2</div><div class="speech-content"><div class="de">Vielen Dank für deine Einladung!</div><div class="phonics">/fee-len dank fuer dy-neh ayn-lah-dung/</div><div class="hi">Teri invitation ke liye bahut shukriya!</div></div></div>
+            <div class="speech-line"><div class="speech-num">3</div><div class="speech-content"><div class="de">Ich komme gerne. Ich bringe einen Salat mit.</div><div class="phonics">/ikh kom-eh ger-neh. ikh bring-eh ay-nen za-laht mit/</div><div class="hi">Main zaroor aaunga/aaungi. Main ek salad laaunga/laaungi.</div></div></div>
+            <div class="speech-line"><div class="speech-num">4</div><div class="speech-content"><div class="de">Bis bald! [Naam]</div><div class="phonics">/bis balt/</div><div class="hi">Jaldi milenge! [Naam]</div></div></div>
+          </div>
+          <div class="section-title">🎤 Speaking Part 2 — Word Card Drills</div>
+          <div class="grammar-box">
+            <h4>Word Card Practice Format:</h4>
+            <table class="conj-table">
+              <tr><th>Card Word</th><th>Tumhara Question</th><th>Phonics</th></tr>
+              <tr><td>Brot (bread)</td><td>Wo kaufen Sie das Brot?</td><td>/voh kow-fen zee das broht/</td></tr>
+              <tr><td>Arzt (doctor)</td><td>Wann gehen Sie zum Arzt?</td><td>/van gay-en zee tsum artst/</td></tr>
+              <tr><td>Urlaub (vacation)</td><td>Wohin fahren Sie im Urlaub?</td><td>/voh-hin fah-ren zee im ur-lowp/</td></tr>
+              <tr><td>Sport</td><td>Was für Sport machen Sie?</td><td>/vas fuer shport makh-en zee/</td></tr>
+            </table>
+          </div>
+          <div class="section-title">🃏 Invitation + Speaking Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Einladung</div><div class="fc-phonics">/ayn-lah-dung/</div></div><div class="flashcard-back"><div class="fc-hindi">Invitation / Nimantran</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Ich bringe... mit.</div><div class="fc-phonics">/ikh bring-eh ... mit/</div></div><div class="flashcard-back"><div class="fc-hindi">Main ... saath laaunga</div><div class="fc-example">"mit" end mein!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Bis bald!</div><div class="fc-phonics">/bis balt/</div></div><div class="flashcard-back"><div class="fc-hindi">Jaldi milenge! (See you soon)</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="3">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">20-21</div>
+          <div class="day-title-area"><h3>🗣️ Speaking Part 3 Drills + Prepositions</h3><div class="day-subtitle">Request formulas + Place prepositions (in, auf, unter)</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 18-19 Recap — Invitations + Part 2!</h4><p>Tune seekha: Invitation reply template, Word card question format (Wo kaufen Sie...? Wann gehen Sie...?), aur "Ich bringe... mit" (separable verb!). Aaj Speaking Part 3 + Prepositions!</p></div></div>
+          <div class="grammar-box">
+            <h4>📍 Place Prepositions</h4>
+            <table class="conj-table">
+              <tr><th>Preposition</th><th>Phonics</th><th>Matlab</th><th>Example</th></tr>
+              <tr><td>in</td><td>/in/</td><td>mein (inside)</td><td>Das Buch ist in der Tasche. (bag mein)</td></tr>
+              <tr><td>auf</td><td>/owf/</td><td>pe/upar</td><td>Das Buch ist auf dem Tisch. (table pe)</td></tr>
+              <tr><td>unter</td><td>/un-ter/</td><td>neeche</td><td>Die Katze ist unter dem Stuhl. (kursi ke neeche)</td></tr>
+              <tr><td>neben</td><td>/nay-ben/</td><td>bagal mein</td><td>Das Café ist neben dem Bahnhof.</td></tr>
+              <tr><td>vor</td><td>/for/</td><td>aage</td><td>Das Auto steht vor dem Haus.</td></tr>
+            </table>
+          </div>
+          <div class="speaking-template">
+            <h4>🎤 Speaking Part 3 — Request Drills</h4>
+            <div class="speech-line"><div class="speech-num">📷</div><div class="speech-content"><div class="de">Picture: Telefon → "Kann ich bitte dein Telefon benutzen?"</div><div class="phonics">/kan ikh bit-eh dayn tele-fon be-nut-zen/</div><div class="hi">Kya main tera phone use kar sakta hoon?</div></div></div>
+            <div class="speech-line"><div class="speech-num">📷</div><div class="speech-content"><div class="de">Picture: Stift → "Haben Sie bitte einen Stift?"</div><div class="phonics">/hah-ben zee bit-eh ay-nen shtift/</div><div class="hi">Kya aapke paas please ek pen hai?</div></div></div>
+            <div class="speech-line"><div class="speech-num">❓</div><div class="speech-content"><div class="de">Agar word yaad na ho: "Haben Sie das bitte?" + card ki taraf point karo</div><div class="phonics">/hah-ben zee das bit-eh/</div><div class="hi">"Kya aapke paas ye hai please?" — ANCHOR strategy!</div></div></div>
+          </div>
+          <div class="tip-box"><span class="tip-icon">💡</span><div><strong>Day 21 — Recovery:</strong> Aaj sirf prepositions revise karo. YouTube pe German listening sunna. Brain ko rest do — agle week mein Full Mock Tests shuru honge!</div></div>
+          <div class="section-title">🃏 Preposition Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">auf dem Tisch</div><div class="fc-phonics">/owf dem tish/</div></div><div class="flashcard-back"><div class="fc-hindi">Table pe</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">unter dem Stuhl</div><div class="fc-phonics">/un-ter dem shtool/</div></div><div class="flashcard-back"><div class="fc-hindi">Kursi ke neeche</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">neben dem Café</div><div class="fc-phonics">/nay-ben dem ka-fay/</div></div><div class="flashcard-back"><div class="fc-hindi">Café ke bagal mein</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 3 -->
+
+  <!-- ======================== PHASE 4 ======================== -->
+  <div class="phase-section" id="phase-4">
+    <div class="phase-header">
+      <div class="phase-banner" data-phase="4">
+        <div class="phase-num">04</div>
+        <div class="phase-info">
+          <h2>🎯 Phase 4: Mock Exams & Refinement</h2>
+          <p>Din 22-28 — Over-learning! Full mock tests, error analysis, aur exam day preparation!</p>
+        </div>
+      </div>
+    </div>
+    <div class="days-grid">
+
+      <div class="day-card" data-phase="4">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">22</div>
+          <div class="day-title-area"><h3>📋 Full Mock Exam 1 — Pehla Practice Test!</h3><div class="day-subtitle">Official Goethe practice set use karo — time karo strictly!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Phase 3 Complete Recap!</h4><p>Week 3 mein tune seekha: Form filling (Vorname/Nachname/Geburtsdatum/PLZ), 3 email templates (Apology, Appointment, Invitation), Speaking Part 2 & 3 drills, aur Place prepositions (in/auf/unter/neben/vor). Ab exam mode mein aao!</p></div></div>
+          <div class="tip-box"><span class="tip-icon">⏱️</span><div><strong>Mock Exam Rules:</strong> Official time follow karo — Hören: 20 min, Lesen: 25 min, Schreiben: 20 min. Phone door rakho. Sirf ek baar attempt karo. Baad mein analyze karo!</div></div>
+          <div class="grammar-box">
+            <h4>📊 Exam Score Tracking</h4>
+            <table class="score-table">
+              <tr><th>Module</th><th>Max Points</th><th>Mock 1 Score</th><th>Mock 2 Score</th><th>Goal</th></tr>
+              <tr><td>Hören 🎧</td><td>25</td><td>___ /25</td><td>___ /25</td><td>15+</td></tr>
+              <tr><td>Lesen 📖</td><td>25</td><td>___ /25</td><td>___ /25</td><td>18+</td></tr>
+              <tr><td>Schreiben ✍️</td><td>25</td><td>___ /25</td><td>___ /25</td><td>18+</td></tr>
+              <tr><td>Sprechen 🎤</td><td>25</td><td>___ /25</td><td>___ /25</td><td>20+</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td><strong>___ /100</strong></td><td><strong>___ /100</strong></td><td><strong>60+ ✅</strong></td></tr>
+            </table>
+          </div>
+          <div class="section-title">🃏 Exam Strategy Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Hören Part 1</div><div class="fc-phonics">Strategy?</div></div><div class="flashcard-back"><div class="fc-hindi">2 baar sunate hain — 1st: wrong options hatao, 2nd: confirm karo!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Lesen Rule</div><div class="fc-phonics">Key Strategy?</div></div><div class="flashcard-back"><div class="fc-hindi">"No Inference" — sirf jo text mein hai wahi answer hai! Apni soch mat lagao!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Schreiben</div><div class="fc-phonics">30 words?</div></div><div class="flashcard-back"><div class="fc-hindi">~30 words likhna — zyada mat likho! Short SVO sentences. und/aber use karo, weil avoid karo.</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="4">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">23-24</div>
+          <div class="day-title-area"><h3>🎧📖 Listening + Reading Intensive</h3><div class="day-subtitle">10 mock listening tests + Reading "Distractors" identify karo!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 22 Recap — Mock Test 1!</h4><p>Tune pehla mock test diya. Ab dekho: kaunsa section sabse weak hai? Listening? Reading? Uski taraf focus karo! Kal Listening Intensive hai!</p></div></div>
+          <div class="grammar-box">
+            <h4>🎧 Listening (Hören) Strategies</h4>
+            <table class="conj-table">
+              <tr><th>Part</th><th>Sunne Ka Style</th><th>Strategy</th></tr>
+              <tr><td>Part 1</td><td>2 baar suna jaata hai</td><td>1st hearing: wrong options remove karo; 2nd hearing: confirm karo</td></tr>
+              <tr><td>Part 2</td><td>SIRF 1 baar!</td><td>General sense pakdo — True/False sochte rahna; distract mat ho</td></tr>
+              <tr><td>Part 3</td><td>2 baar suna jaata hai</td><td>Pehle images dekho, keywords identify karo; numbers/colors dhundho</td></tr>
+            </table>
+          </div>
+          <div class="tip-box"><span class="tip-icon">🎯</span><div><strong>Anchor Word Strategy:</strong> Listening mein specific data points dhundho — numbers (sechs, dreizehn), colors (rot, blau, grün), times (acht Uhr, halb drei). Ye "anchor words" hain jo directly answer bataate hain!</div></div>
+          <div class="grammar-box">
+            <h4>📖 Reading (Lesen) — "No Inference" Rule</h4>
+            <p style="padding:10px 0; color:#333; font-size:0.9rem; line-height:1.6;">
+              <strong>Rule #1:</strong> Agar text mein explicitly likha nahi hai — to answer "False" ya "Not Given" hai.<br>
+              <strong>Rule #2:</strong> Keyword matching karo — text mein exact word ya uska synonym dhundho.<br>
+              <strong>Rule #3:</strong> Apni general knowledge se jawab mat do — sirf text pe depend karo!<br>
+              <strong>Common Trick:</strong> Distractors dekhna — exam mein aisi information hogi jo real lagti hai par text mein nahi hai.
+            </p>
+          </div>
+          <div class="section-title">🃏 Listening Key Words Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">richtig / falsch</div><div class="fc-phonics">/rikh-tikh / falsh/</div></div><div class="flashcard-back"><div class="fc-hindi">True / False</div><div class="fc-example">Hören Part 2!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">kreuzen Sie an</div><div class="fc-phonics">/kroy-zen zee an/</div></div><div class="flashcard-back"><div class="fc-hindi">Tick/Check karo</div><div class="fc-example">Exam instruction!</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="4">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">25-26</div>
+          <div class="day-title-area"><h3>📋 Mock Exam 2 + Error Cheat Sheet</h3><div class="day-subtitle">Apni 10 sabse common mistakes ki list banao!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 23-24 Recap — Listening + Reading!</h4><p>Tune seekha: Hören strategies (Part 1: 2x sunna, Part 2: 1x sirf, anchor words dhundho), Reading "No Inference" rule (sirf text mein jo hai wahi answer), aur keyword matching. Ab Mock Test 2 aur Error Analysis!</p></div></div>
+          <div class="grammar-box">
+            <h4>📝 Error Cheat Sheet — Common A1 Mistakes</h4>
+            <table class="conj-table">
+              <tr><th>Common Mistake</th><th>Galat ❌</th><th>Sahi ✅</th></tr>
+              <tr><td>Masculine Accusative</td><td>Ich kaufe der Kaffee.</td><td>Ich kaufe den Kaffee.</td></tr>
+              <tr><td>Noun Capitalization</td><td>ich habe ein buch.</td><td>Ich habe ein Buch.</td></tr>
+              <tr><td>Verb Position</td><td>Ich heute Kaffee trinke.</td><td>Ich trinke heute Kaffee.</td></tr>
+              <tr><td>Modal + Infinitive</td><td>Ich kann Deutsch spreche.</td><td>Ich kann Deutsch sprechen.</td></tr>
+              <tr><td>halb Time</td><td>halb acht = 7:30</td><td>halb acht = 7:30 ✅ (8 ki taraf half)</td></tr>
+              <tr><td>Formal Sie</td><td>du (exam mein strangers ke liye)</td><td>Sie (hamesha formal use karo)</td></tr>
+              <tr><td>haben vs sein</td><td>Ich bin einen Bruder.</td><td>Ich habe einen Bruder.</td></tr>
+            </table>
+          </div>
+          <div class="tip-box"><span class="tip-icon">📌</span><div><strong>Capitalization Rule:</strong> German mein SARE NOUNS capital se likhe jaate hain! Buch, Haus, Kaffee, Tisch — sab capital! Exam mein check karo — ek bhi noun small mein nahi hona chahiye!</div></div>
+          <div class="section-title">🃏 Error Correction Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Ich kaufe der Kaffee.</div><div class="fc-phonics">Sahi hai?</div></div><div class="flashcard-back"><div class="fc-hindi">❌ GALAT! → "Ich kaufe DEN Kaffee." (masculine accusative!)</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">ich habe ein buch</div><div class="fc-phonics">Sahi hai?</div></div><div class="flashcard-back"><div class="fc-hindi">❌ GALAT! → "Ich habe ein Buch." (Nouns capital!)</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="4">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">27</div>
+          <div class="day-title-area"><h3>🎤 Final Oral Simulation — Pura Speaking Test!</h3><div class="day-subtitle">Start se finish tak — partner ya AI tutor ke saath practice!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🔄</span><div class="recap-content"><h4>Day 25-26 Recap — Mock 2 + Error Sheet!</h4><p>Tune Mock Test 2 diya aur apni common mistakes ki list banai. Key errors: der→den (masculine acc), Noun Capitalization, Verb 2nd position, Modal+Infinitive. Aaj pura Speaking test simulate karo!</p></div></div>
+          <div class="speaking-template">
+            <h4>🎤 Speaking Exam — Complete Flow</h4>
+            <div class="speech-line"><div class="speech-num">P1</div><div class="speech-content"><div class="de">Part 1: Introduction (5-7 sentences) — Pura memorized script!</div><div class="phonics">Hallo! Mein Name ist... Ich bin... Jahre alt. Ich komme aus... Ich wohne in... Ich spreche... Mein Hobby ist...</div><div class="hi">Ye pura script 25 points ka — bilkul memorize karo!</div></div></div>
+            <div class="speech-line"><div class="speech-num">P2</div><div class="speech-content"><div class="de">Part 2: Q&A mit Wordkarten — W-Fragen use karo!</div><div class="phonics">Wo kaufen Sie das [Item]? / Wann gehen Sie zum [Place]? / Was machen Sie gerne?</div><div class="hi">Word card pe jo cheez hai uske baare mein question poocho!</div></div></div>
+            <div class="speech-line"><div class="speech-num">P3</div><div class="speech-content"><div class="de">Part 3: Requests — "Können Sie..." / "Haben Sie bitte..."</div><div class="phonics">Kann ich bitte Ihr Telefon benutzen? / Haben Sie bitte einen Stift?</div><div class="hi">Picture card dekho, request formula use karo!</div></div></div>
+          </div>
+          <div class="tip-box"><span class="tip-icon">🆘</span><div><strong>Emergency Phrases (MEMORIZE!):</strong><br>"Entschuldigung, ich habe Sie nicht verstanden." (/ent-shul-di-gung, ikh hah-beh zee nikht fer-shtahn-den/) — Maafi chahta hoon, main samjha nahi.<br>"Können Sie das bitte wiederholen?" (/koe-nen zee das bit-eh vee-der-hoh-len/) — Kya aap please repeat karenge?</div></div>
+          <div class="section-title">🃏 Emergency Phrases Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Können Sie das bitte wiederholen?</div><div class="fc-phonics">/vee-der-hoh-len/</div></div><div class="flashcard-back"><div class="fc-hindi">Please repeat karein? — MUST MEMORIZE!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Ich habe Sie nicht verstanden.</div><div class="fc-phonics">/fer-shtahn-den/</div></div><div class="flashcard-back"><div class="fc-hindi">Main aapko samjha nahi. — Use it instead of silence!</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" data-phase="4">
+        <div class="day-header" onclick="toggleDay(this)">
+          <div class="day-number">28</div>
+          <div class="day-title-area"><h3>✅ Exam Day — Mental Rest + Logistics!</h3><div class="day-subtitle">Koi naya padhai nahi — bas ready raho! Kal exam hai!</div></div>
+          <div class="expand-btn">▼</div>
+        </div>
+        <div class="day-body">
+          <div class="recap-box"><span class="recap-icon">🎉</span><div class="recap-content"><h4>28 Din Complete! TU KAR SAKTA HAI! 🏆</h4><p>Tu 28 din ki intense taiyari kar chuka hai! Alphabet se lekar full mock tests tak — tune sab kuch cover kiya. Aaj bas logistics confirm karo aur rest karo. Brain ko consolidate karne do!</p></div></div>
+          <div class="grammar-box">
+            <h4>✅ Exam Day Checklist</h4>
+            <table class="conj-table">
+              <tr><th>Kya Karna Hai</th><th>Status</th></tr>
+              <tr><td>📍 Exam center ka address confirm kiya — Chandigarh/Jalandhar</td><td>☐</td></tr>
+              <tr><td>🛂 Original Passport ready hai (bina passport = disqualification!)</td><td>☐</td></tr>
+              <tr><td>📄 Registration confirmation print/screenshot ready</td><td>☐</td></tr>
+              <tr><td>🕐 Exam time confirm kiya — early pahuncho!</td><td>☐</td></tr>
+              <tr><td>😴 Raat ko 8+ ghante neend lo!</td><td>☐</td></tr>
+              <tr><td>🍽️ Subah naashta zaroor khao — brain ko fuel chahiye!</td><td>☐</td></tr>
+              <tr><td>🧘 Deep breathing — stress mat lo. Tu taiyaar hai!</td><td>☐</td></tr>
+            </table>
+          </div>
+          <div class="tip-box"><span class="tip-icon">🎯</span><div><strong>Final 5 Tactics (EXAM MEIN YAAD RAKHNA!):</strong><br>
+1. Hamesha formal "Sie" use karo writing + speaking mein<br>
+2. Sare Nouns capital se likhna — Buch, Haus, Kaffee<br>
+3. Schreiben: ~30 words, SVO sentences, und/aber use karo<br>
+4. Hören Part 2: SIRF 1 baar! Pehli baar mein pakdo!<br>
+5. Sprechen Part 3: Word yaad na ho — "Haben Sie das bitte?" + point karo!
+          </div></div>
+          <div class="section-title">🃏 Final Review Flashcards</div>
+          <div class="flashcard-deck">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">PASS = 60/100</div><div class="fc-phonics">Yaad hai?</div></div><div class="flashcard-back"><div class="fc-hindi">Sirf 60% chahiye! Tu kar sakta hai! 25 points sirf introduction se!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Sie vs du</div><div class="fc-phonics">Exam mein kaunsa?</div></div><div class="flashcard-back"><div class="fc-hindi">Hamesha formal "Sie" — jab tak task mein "du" mention na ho!</div></div></div></div>
+            <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><div class="fc-german">Nouns</div><div class="fc-phonics">Kaise likhna?</div></div><div class="flashcard-back"><div class="fc-hindi">HAMESHA CAPITAL! Buch, Haus, Kaffee, Tisch — sabh!</div></div></div></div>
+          </div>
+          <div style="text-align:center; padding: 30px; background: linear-gradient(135deg, #f5c518, #e8622a); border-radius: 16px; margin-top: 20px;">
+            <div style="font-size: 3rem;">🏆</div>
+            <h3 style="color:#fff; font-size: 1.5rem; margin: 10px 0;">TU TAIYAAR HAI!</h3>
+            <p style="color:rgba(255,255,255,0.9); font-size:1rem;">28 din ki mehnat rang laayegi. Kal exam mein confidence ke saath jao — tu prepared hai! Viel Erfolg! (Bahut shubhkaamnaayein!) 🇩🇪</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 4 -->
+
+</div><!-- end main -->
+
+<!-- EXAM TIPS MODAL -->
+<div class="modal-overlay" id="tipsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>💡 Expert Exam Tips & Tactics</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tip-item">
+        <div class="tip-num">1</div>
+        <div class="tip-text">
+          <h4>🎁 "Gift" Strategy — Speaking Part 1</h4>
+          <p>Speaking ka Part 1 pura pre-memorized script hai — ye exam ka sabse aasan 25 points hai! 7 sentences (naam, umar, desh, sheher, bhaasha, job, hobby) bilkul memorize karo. Examiner ko impress karo first impression se!</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">2</div>
+        <div class="tip-text">
+          <h4>📧 "Painting by Numbers" — Writing</h4>
+          <p>Email likhne ka formula: Salutation → Reason for Writing → Solution/Request → Closing. Har "bullet point" address karo — grammar perfect na ho to bhi score milega! ~30 words, SVO sentences, und/aber use karo.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">3</div>
+        <div class="tip-text">
+          <h4>🔑 500 Words Strategy</h4>
+          <p>Ek bhi book ya chapter completely khatam karne ki zaroorat nahi! Sirf 500-800 high-frequency words + 5 grammar pillars (Verb conjugation, Gender/Articles, SVO, Modal verbs, Negation) = Guaranteed pass!</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">4</div>
+        <div class="tip-text">
+          <h4>⚖️ Sectional Compensation Trick</h4>
+          <p>A1 exam mein strict sectional cutoffs nahi hain! Agar Listening weak hai to Speaking aur Reading mein zyada score le aao. 60 total chahiye — distribute karo wisely!</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">5</div>
+        <div class="tip-text">
+          <h4>⚓ "Anchor Word" — Listening</h4>
+          <p>Listening mein specific data points dhundho: numbers, times, colors, names. Ye "anchor words" directly answer dete hain. Distractor information ko ignore karo!</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">6</div>
+        <div class="tip-text">
+          <h4>🚫 "No Inference" — Reading</h4>
+          <p>Reading mein agar text mein explicitly nahi likha hai, to answer "False/Not Given" hai! Real-world logic mat lagao. Exact keyword ya synonym dhundho text mein.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">7</div>
+        <div class="tip-text">
+          <h4>🧠 10-Minute Timer Hack (Procrastination Killer!)</h4>
+          <p>Agar padhai shuru nahi ho rahi to sirf "10 minute padhungaa" bolo. Brain ka resistance kam ho jaayega. Ek baar start karoge to momentum automatically aayega!</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">8</div>
+        <div class="tip-text">
+          <h4>🛂 Passport — NON-NEGOTIABLE!</h4>
+          <p>Exam center pe original passport ZAROORI hai — bina passport immediate disqualification! Registration confirmation bhi saath rakho. Chandigarh ya Jalandhar center verify karo advance mein.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDay(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+function showPhase(n) {
+  document.querySelectorAll('.phase-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('phase-' + n).classList.add('active');
+  document.querySelector('.phase-btn[data-phase="' + n + '"]').classList.add('active');
+  document.getElementById('study').scrollIntoView({ behavior: 'smooth' });
+}
+
+function openModal() { document.getElementById('tipsModal').classList.add('active'); }
+function closeModal() { document.getElementById('tipsModal').classList.remove('active'); }
+
+document.getElementById('tipsModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function checkQ(btn, type) {
+  const parent = btn.closest('.quiz-options');
+  parent.querySelectorAll('.quiz-option').forEach(b => {
+    b.classList.remove('correct', 'wrong');
+    b.disabled = true;
+  });
+  btn.classList.add(type);
+}
+
+function checkFill(inputId, answer, revealId) {
+  const val = document.getElementById(inputId).value.trim().toLowerCase();
+  const reveal = document.getElementById(revealId);
+  reveal.classList.add('show');
+  if (val === answer.toLowerCase()) {
+    reveal.style.color = '#a9dfbf';
+  } else {
+    reveal.style.color = '#f1948a';
+    reveal.textContent = '❌ Galat! Sahi jawab: ' + answer + ' — ' + reveal.textContent.replace(/^[✅❌]\s*/, '');
+  }
+}
+</script>
+</body>
+</html>
