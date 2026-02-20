@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German A1 Day</title>
+<link href="css/style.css" rel="stylesheet">
+<script src="js/main.js"></script>
+
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="German A1">
+<meta name="theme-color" content="#f5c518">
+
+</head>
+<body>
+<div class="main">
+
+<div class="daily-mode">
+<h2>⚡ Aaj ka kaam — 8 Minutes Only</h2>
+<p>Bas 3 steps karo aur finish. Overthinking nahi.</p>
+</div>
+
+<div class="day-card" data-phase="1">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="day-number">7</div>
+<div class="day-title-area">
+<h3>🎮 Active Recovery Day — Revise &amp; Play!</h3>
+<div class="day-subtitle">Naya kuch nahi — sirf revise aur practice! Brain ko rest do!</div>
+</div>
+<div class="expand-btn">▼</div>
+</div>
+<div class="day-body">
+<div class="recap-box">
+<span class="recap-icon">🎉</span>
+<div class="recap-content">
+<h4>Week 1 Complete! Bahut Acha Kiya!</h4>
+<p>Tune puri pehli week mein seekha: Alphabet + Phonics, Numbers 1-1000, Personal Introduction (7 sentences), SEIN &amp; HABEN verbs, Noun Genders (der/die/das), SVO Sentence Structure aur Yes/No Questions!</p>
+</div>
+</div>
+<div class="tip-box">
+<span class="tip-icon">😴</span>
+<div><strong>Aaj ka Plan:</strong> Koi naya topic nahi! Sirf Duolingo ya Quizlet pe 30 min khelo. YouTube pe "Easy German" sunne se passive immersion hogi. Brain ko naya material process karne ka time do!</div>
+</div>
+<div class="section-title">📝 Week 1 Mega Review — Sab Yaad Karo!</div>
+<div class="grammar-box">
+<h4>🏆 Week 1 Complete Cheat Sheet</h4>
+<table class="conj-table">
+<tr><th>Topic</th><th>Key Points</th></tr>
+<tr><td>Alphabet</td><td>W=/v/, V=/f/, Sch=/sh/, ß=/ss/, J=/y/, Ch=/kh/</td></tr>
+<tr><td>Numbers</td><td>1-19 special, phir pattern (einundzwanzig = 21)</td></tr>
+<tr><td>sein</td><td>bin/bist/ist/sind/seid/sind</td></tr>
+<tr><td>haben</td><td>habe/hast/hat/haben/habt/haben</td></tr>
+<tr><td>Gender</td><td>der💙/die❤️/das💚 — hamesha saath yaad karo!</td></tr>
+<tr><td>SVO</td><td>Verb = ALWAYS 2nd position!</td></tr>
+</table>
+</div>
+<div class="section-title">🃏 Mega Review Flashcards</div>
+<div class="flashcard-deck">
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">Ich wohne in...</div><div class="fc-phonics">/ikh voh-neh in/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">Main ... mein rehta hoon</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">sie hat</div><div class="fc-phonics">/zee hat/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">Uske (feminine) paas hai</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">das Zimmer</div><div class="fc-phonics">/das tsim-er/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">💚 Kamra (neuter)</div></div>
+</div>
+</div>
+</div>
+<div class="practice-section">
+<h4>⚡ Week 1 Final Test!</h4>
+<div class="quiz-question">
+<div class="quiz-q">Q: "Wir ___ aus Indien" — sahi answer?</div>
+<div class="quiz-options">
+<button class="quiz-option" onclick="checkQ(this,'wrong')">A) bin</button>
+<button class="quiz-option" onclick="checkQ(this,'correct')">B) sind</button>
+<button class="quiz-option" onclick="checkQ(this,'wrong')">C) ist</button>
+</div>
+</div>
+<div class="quiz-question">
+<div class="quiz-q">Q: "die Küche" ka matlab kya hai?</div>
+<div class="quiz-options">
+<button class="quiz-option" onclick="checkQ(this,'wrong')">A) Kamra</button>
+<button class="quiz-option" onclick="checkQ(this,'correct')">B) Rasoi/Kitchen</button>
+<button class="quiz-option" onclick="checkQ(this,'wrong')">C) Ghar</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="finish-btn" onclick="finishDay(7)">✅ Done For Today</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German A1 Day</title>
+<link href="css/style.css" rel="stylesheet">
+<script src="js/main.js"></script>
+
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="German A1">
+<meta name="theme-color" content="#f5c518">
+
+</head>
+<body>
+<div class="main">
+
+<div class="daily-mode">
+<h2>⚡ Aaj ka kaam — 8 Minutes Only</h2>
+<p>Bas 3 steps karo aur finish. Overthinking nahi.</p>
+</div>
+
+<div class="day-card" data-phase="1">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="day-number">6</div>
+<div class="day-title-area">
+<h3>📐 SVO Sentences + Yes/No Questions</h3>
+<div class="day-subtitle">German sentence ka basic structure — Verb always 2nd position!</div>
+</div>
+<div class="expand-btn">▼</div>
+</div>
+<div class="day-body">
+<div class="recap-box">
+<span class="recap-icon">🔄</span>
+<div class="recap-content">
+<h4>Day 5 Recap — Noun Genders!</h4>
+<p>Tune seekha: der (💙 masculine), die (❤️ feminine), das (💚 neuter) — food aur home vocab. Key vocab: das Haus, die Wohnung, der Kaffee, die Milch, das Brot. Aaj bhi ek baar flashcards dekho!</p>
+</div>
+</div>
+<div class="grammar-box">
+<h4>📐 SVO Rule — Subject • Verb (Position 2!) • Object</h4>
+<div class="example-sentence">
+<div class="de">Ich trinke Kaffee.</div>
+<div class="phonics">/ikh trin-keh kaf-ay/</div>
+<div class="hi">Main coffee peeta hoon. (S=Ich, V=trinke, O=Kaffee)</div>
+</div>
+<div class="example-sentence">
+<div class="de">Er kauft Brot im Supermarkt.</div>
+<div class="phonics">/er kowft broht im zoo-per-markt/</div>
+<div class="hi">Woh supermarket se bread khareedta hai.</div>
+</div>
+<div class="tip-box" style="margin:10px 0;">
+<span class="tip-icon">⚠️</span>
+<div><strong>Golden Rule:</strong> German mein verb HAMESHA 2nd position pe hota hai — chahe sentence kuch bhi ho! Pehle time/place aane se verb position nahi badhta.</div>
+</div>
+<div class="example-sentence">
+<div class="de">Heute kaufe ich Brot. (Heute = aaj — aagaya pehle, verb phir bhi 2nd!)</div>
+<div class="phonics">/hoy-teh kow-feh ikh broht/</div>
+<div class="hi">Aaj main bread khareedta hoon.</div>
+</div>
+</div>
+<div class="grammar-box">
+<h4>❓ Yes/No Questions — Verb Pehle!</h4>
+<table class="conj-table">
+<tr><th>Statement</th><th>Question</th></tr>
+<tr><td>Du trinkst Kaffee.</td><td>Trinkst du Kaffee?</td></tr>
+<tr><td>Er ist Student.</td><td>Ist er Student?</td></tr>
+<tr><td>Sie hat ein Auto.</td><td>Hat sie ein Auto?</td></tr>
+</table>
+</div>
+<div class="section-title">🃏 Sentence Flashcards</div>
+<div class="flashcard-deck">
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">Ich esse Brot.</div><div class="fc-phonics">/ikh es-eh broht/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">Main roti khata hoon</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">Wir wohnen in Delhi.</div><div class="fc-phonics">/veer voh-nen in del-hee/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">Hum Delhi mein rehte hain</div></div>
+</div>
+</div>
+</div>
+<div class="practice-section">
+<h4>⚡ Sentence Structure Test!</h4>
+<div class="quiz-question">
+<div class="quiz-q">Q: Sahi word order kaunsa hai?</div>
+<div class="quiz-options">
+<button class="quiz-option" onclick="checkQ(this,'wrong')">A) Ich Kaffee trinke.</button>
+<button class="quiz-option" onclick="checkQ(this,'correct')">B) Ich trinke Kaffee.</button>
+<button class="quiz-option" onclick="checkQ(this,'wrong')">C) Kaffee Ich trinke.</button>
+</div>
+</div>
+<div class="fill-blank">
+<div class="fill-q">"Kya tu student hai?" ko German mein: "___ du Student?"</div>
+<input class="fill-input" id="fb_d6" placeholder="Type karo..."/>
+<button class="check-btn" onclick="checkFill('fb_d6','bist','ar_d6')">Check ✓</button>
+<div class="answer-reveal" id="ar_d6">✅ "Bist du Student?" — Yes/No question mein verb pehle aata hai!</div>
+</div>
+</div>
+</div>
+</div>
+<button class="finish-btn" onclick="finishDay(6)">✅ Done For Today</button>
+</div>
+</body>
+</html>

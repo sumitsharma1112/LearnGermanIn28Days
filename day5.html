@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German A1 Day</title>
+<link href="css/style.css" rel="stylesheet">
+<script src="js/main.js"></script>
+
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="German A1">
+<meta name="theme-color" content="#f5c518">
+
+</head>
+<body>
+<div class="main">
+
+<div class="daily-mode">
+<h2>⚡ Aaj ka kaam — 8 Minutes Only</h2>
+<p>Bas 3 steps karo aur finish. Overthinking nahi.</p>
+</div>
+
+<div class="day-card" data-phase="1">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="day-number">5</div>
+<div class="day-title-area">
+<h3>🏠🍕 Noun Gender — Der Die Das Seekho</h3>
+<div class="day-subtitle">Food &amp; Home Vocabulary — Articles ke saath yaad karo!</div>
+</div>
+<div class="expand-btn">▼</div>
+</div>
+<div class="day-body">
+<div class="recap-box">
+<span class="recap-icon">🔄</span>
+<div class="recap-content">
+<h4>Day 4 Recap — Power Verbs!</h4>
+<p>Tune seekha: SEIN (bin/bist/ist/sind/seid/sind) aur HABEN (habe/hast/hat/haben/habt/haben) — kya tune 10 sentences banaye? Aaj ek baar phir mentally revise karo!</p>
+</div>
+</div>
+<div class="tip-box">
+<span class="tip-icon">🎨</span>
+<div><strong>Color Trick:</strong> der = Blue (Masculine 💙), die = Red (Feminine ❤️), das = Green (Neuter 💚). Hamesha noun ke saath article yaad karo — kabhi akela noun mat yaad karo!</div>
+</div>
+<div class="section-title">🍕 Essen &amp; Trinken (Food &amp; Drink)</div>
+<div class="vocab-grid">
+<div class="vocab-item"><div class="german">das Brot</div><div class="phonics">/das broht/</div><div class="hindi">roti/bread</div><span class="gender-tag das">das</span></div>
+<div class="vocab-item"><div class="german">das Wasser</div><div class="phonics">/das vas-er/</div><div class="hindi">paani</div><span class="gender-tag das">das</span></div>
+<div class="vocab-item"><div class="german">der Kaffee</div><div class="phonics">/der kaf-ay/</div><div class="hindi">coffee</div><span class="gender-tag der">der</span></div>
+<div class="vocab-item"><div class="german">die Milch</div><div class="phonics">/dee milkh/</div><div class="hindi">doodh</div><span class="gender-tag die">die</span></div>
+<div class="vocab-item"><div class="german">das Obst</div><div class="phonics">/das ohpst/</div><div class="hindi">phal (fruits)</div><span class="gender-tag das">das</span></div>
+<div class="vocab-item"><div class="german">das Fleisch</div><div class="phonics">/das flysh/</div><div class="hindi">maas/meat</div><span class="gender-tag das">das</span></div>
+<div class="vocab-item"><div class="german">der Tee</div><div class="phonics">/der tay/</div><div class="hindi">chai</div><span class="gender-tag der">der</span></div>
+<div class="vocab-item"><div class="german">der Apfel</div><div class="phonics">/der ap-fel/</div><div class="hindi">seb/apple</div><span class="gender-tag der">der</span></div>
+</div>
+<div class="section-title">🏠 Wohnen (Home)</div>
+<div class="vocab-grid">
+<div class="vocab-item"><div class="german">das Haus</div><div class="phonics">/das hows/</div><div class="hindi">ghar</div><span class="gender-tag das">das</span></div>
+<div class="vocab-item"><div class="german">die Wohnung</div><div class="phonics">/dee voh-nung/</div><div class="hindi">apartment</div><span class="gender-tag die">die</span></div>
+<div class="vocab-item"><div class="german">das Zimmer</div><div class="phonics">/das tsim-er/</div><div class="hindi">kamra</div><span class="gender-tag das">das</span></div>
+<div class="vocab-item"><div class="german">die Küche</div><div class="phonics">/dee kue-kheh/</div><div class="hindi">rasoi/kitchen</div><span class="gender-tag die">die</span></div>
+<div class="vocab-item"><div class="german">das Bett</div><div class="phonics">/das bet/</div><div class="hindi">palang/bed</div><span class="gender-tag das">das</span></div>
+<div class="vocab-item"><div class="german">der Tisch</div><div class="phonics">/der tish/</div><div class="hindi">mez/table</div><span class="gender-tag der">der</span></div>
+<div class="vocab-item"><div class="german">der Stuhl</div><div class="phonics">/der shtool/</div><div class="hindi">kursi/chair</div><span class="gender-tag der">der</span></div>
+<div class="vocab-item"><div class="german">die Miete</div><div class="phonics">/dee mee-teh/</div><div class="hindi">kiraya/rent</div><span class="gender-tag die">die</span></div>
+</div>
+<div class="section-title">🃏 Gender Flashcards</div>
+<div class="flashcard-deck">
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">Kaffee</div><div class="fc-phonics">/kaf-ay/ — der/die/das?</div></div>
+<div class="flashcard-back"><div class="fc-hindi">💙 DER Kaffee</div><div class="fc-example">Masculine</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">Küche</div><div class="fc-phonics">/kue-kheh/ — der/die/das?</div></div>
+<div class="flashcard-back"><div class="fc-hindi">❤️ DIE Küche</div><div class="fc-example">Feminine</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">Bett</div><div class="fc-phonics">/bet/ — der/die/das?</div></div>
+<div class="flashcard-back"><div class="fc-hindi">💚 DAS Bett</div><div class="fc-example">Neuter</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">Wohnung</div><div class="fc-phonics">/voh-nung/ — der/die/das?</div></div>
+<div class="flashcard-back"><div class="fc-hindi">❤️ DIE Wohnung</div><div class="fc-example">Feminine</div></div>
+</div>
+</div>
+</div>
+<div class="practice-section">
+<h4>⚡ Gender Test!</h4>
+<div class="quiz-question">
+<div class="quiz-q">Q: "Tisch" (table) ke saath kaunsa article aata hai?</div>
+<div class="quiz-options">
+<button class="quiz-option" onclick="checkQ(this,'correct')">A) der Tisch</button>
+<button class="quiz-option" onclick="checkQ(this,'wrong')">B) die Tisch</button>
+<button class="quiz-option" onclick="checkQ(this,'wrong')">C) das Tisch</button>
+</div>
+</div>
+<div class="quiz-question">
+<div class="quiz-q">Q: Paani ko German mein kya kehte hain?</div>
+<div class="quiz-options">
+<button class="quiz-option" onclick="checkQ(this,'wrong')">A) der Wasser</button>
+<button class="quiz-option" onclick="checkQ(this,'wrong')">B) die Wasser</button>
+<button class="quiz-option" onclick="checkQ(this,'correct')">C) das Wasser</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="finish-btn" onclick="finishDay(5)">✅ Done For Today</button>
+</div>
+</body>
+</html>

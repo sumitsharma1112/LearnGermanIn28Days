@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German A1 Day</title>
+<link href="css/style.css" rel="stylesheet">
+<script src="js/main.js"></script>
+
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="German A1">
+<meta name="theme-color" content="#f5c518">
+
+</head>
+<body>
+<div class="main">
+
+<div class="daily-mode">
+<h2>⚡ Aaj ka kaam — 8 Minutes Only</h2>
+<p>Bas 3 steps karo aur finish. Overthinking nahi.</p>
+</div>
+
+<div class="day-card" data-phase="1">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="day-number">2</div>
+<div class="day-title-area">
+<h3>🔢 Zahlen — Numbers 1 se 1000 tak</h3>
+<div class="day-subtitle">Time, Price, Phone Number — sab mein numbers chahiye!</div>
+</div>
+<div class="expand-btn">▼</div>
+</div>
+<div class="day-body">
+<div class="recap-box">
+<span class="recap-icon">🔄</span>
+<div class="recap-content">
+<h4>Day 1 Recap — Yaad karo!</h4>
+<p>Kal tune seekha: German alphabet, special sounds (Sch=/sh/, W=/v/, V=/f/, ß=/ss/), aur apna naam spelling karna. Aaj bhi 5 min mein apna naam spell karo practice ke liye!</p>
+</div>
+</div>
+<div class="section-title">🔢 Numbers — Zahlen</div>
+<div class="vocab-grid">
+<div class="vocab-item"><div class="german">0 — null</div><div class="phonics">/nul/</div><div class="hindi">zero</div></div>
+<div class="vocab-item"><div class="german">1 — ein/s</div><div class="phonics">/ayn/</div><div class="hindi">ek</div></div>
+<div class="vocab-item"><div class="german">2 — zwei</div><div class="phonics">/tsvay/</div><div class="hindi">do</div></div>
+<div class="vocab-item"><div class="german">3 — drei</div><div class="phonics">/dry/</div><div class="hindi">teen</div></div>
+<div class="vocab-item"><div class="german">4 — vier</div><div class="phonics">/feer/</div><div class="hindi">chaar</div></div>
+<div class="vocab-item"><div class="german">5 — fünf</div><div class="phonics">/fuenf/</div><div class="hindi">paanch</div></div>
+<div class="vocab-item"><div class="german">6 — sechs</div><div class="phonics">/zeks/</div><div class="hindi">chhe</div></div>
+<div class="vocab-item"><div class="german">7 — sieben</div><div class="phonics">/zee-ben/</div><div class="hindi">saat</div></div>
+<div class="vocab-item"><div class="german">8 — acht</div><div class="phonics">/akht/</div><div class="hindi">aath</div></div>
+<div class="vocab-item"><div class="german">9 — neun</div><div class="phonics">/noyn/</div><div class="hindi">nau</div></div>
+<div class="vocab-item"><div class="german">10 — zehn</div><div class="phonics">/tsayn/</div><div class="hindi">das</div></div>
+<div class="vocab-item"><div class="german">11 — elf</div><div class="phonics">/elf/</div><div class="hindi">gyaarah</div></div>
+<div class="vocab-item"><div class="german">12 — zwölf</div><div class="phonics">/tsvoelf/</div><div class="hindi">baarah</div></div>
+<div class="vocab-item"><div class="german">20 — zwanzig</div><div class="phonics">/tsvan-tsikh/</div><div class="hindi">bees</div></div>
+<div class="vocab-item"><div class="german">21 — einundzwanzig</div><div class="phonics">/ayn-unt-tsvan-tsikh/</div><div class="hindi">ik-kees</div></div>
+<div class="vocab-item"><div class="german">30 — dreißig</div><div class="phonics">/dry-sikh/</div><div class="hindi">tees</div></div>
+<div class="vocab-item"><div class="german">100 — hundert</div><div class="phonics">/hun-dert/</div><div class="hindi">sau</div></div>
+<div class="vocab-item"><div class="german">1000 — tausend</div><div class="phonics">/tow-zent/</div><div class="hindi">hazaar</div></div>
+</div>
+<div class="tip-box">
+<span class="tip-icon">🧠</span>
+<div><strong>Pattern Yaad Karo:</strong> 21-99 mein pehle ones, phir tens — "einundzwanzig" matlab "ek-aur-bees" (21). Ulta hai English se!</div>
+</div>
+<div class="grammar-box">
+<h4>📞 Phone Number Bolne Ka Tarika</h4>
+<div class="example-sentence">
+<div class="de">Meine Telefonnummer ist null-sieben-sechs-eins-drei-fünf.</div>
+<div class="phonics">/mayneh telefon-numer ist nul-zee-ben-zeks-ayn-dry-fuenf/</div>
+<div class="hi">Mera phone number hai 07613-5</div>
+</div>
+<div class="example-sentence">
+<div class="de">Was kostet das? — Das kostet drei Euro.</div>
+<div class="phonics">/vas kos-tet das? — das kos-tet dry oy-ro/</div>
+<div class="hi">Iska kya price hai? — Teen Euro ka hai.</div>
+</div>
+</div>
+<div class="section-title">🃏 Numbers Flashcards</div>
+<p class="fc-hint">Click karo! German number dekho, phir Hindi!</p>
+<div class="flashcard-deck">
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">fünf</div><div class="fc-phonics">/fuenf/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">5 — Paanch</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">zwölf</div><div class="fc-phonics">/tsvoelf/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">12 — Baarah</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">dreißig</div><div class="fc-phonics">/dry-sikh/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">30 — Tees</div></div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="flashcard-front"><div class="fc-german">hundert</div><div class="fc-phonics">/hun-dert/</div></div>
+<div class="flashcard-back"><div class="fc-hindi">100 — Sau</div></div>
+</div>
+</div>
+</div>
+<div class="practice-section">
+<h4>⚡ Number Practice!</h4>
+<div class="quiz-question">
+<div class="quiz-q">Q: "Zwanzig" ka matlab kya hai?</div>
+<div class="quiz-options">
+<button class="quiz-option" onclick="checkQ(this,'wrong')">A) 12</button>
+<button class="quiz-option" onclick="checkQ(this,'correct')">B) 20</button>
+<button class="quiz-option" onclick="checkQ(this,'wrong')">C) 22</button>
+</div>
+</div>
+<div class="fill-blank">
+<div class="fill-q">German mein 7 ko kya kehte hain?</div>
+<input class="fill-input" id="fb_d2" placeholder="Type karo..."/>
+<button class="check-btn" onclick="checkFill('fb_d2','sieben','ar_d2')">Check ✓</button>
+<div class="answer-reveal" id="ar_d2">✅ Bilkul sahi! sieben = 7, pronunciation: /zee-ben/</div>
+</div>
+</div>
+</div>
+</div>
+<button class="finish-btn" onclick="finishDay(2)">✅ Done For Today</button>
+</div>
+</body>
+</html>
